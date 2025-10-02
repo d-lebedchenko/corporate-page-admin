@@ -3,15 +3,22 @@ import type { CollectionConfig } from 'payload'
 import { authenticated } from '../../access/authenticated'
 import { authenticatedOrPublished } from '../../access/authenticatedOrPublished'
 import { Archive } from '../../blocks/ArchiveBlock/config'
-import { CallToAction } from '../../blocks/CallToAction/config'
+// import { CallToAction } from '../../blocks/CallToAction/config'
 import { Content } from '../../blocks/Content/config'
-import { FormBlock } from '../../blocks/Form/config'
+// import { FormBlock } from '../../blocks/Form/config'
 import { MediaBlock } from '../../blocks/MediaBlock/config'
-import { hero } from '@/heros/config'
+// import { hero } from '@/heros/config'
 import { slugField } from '@/fields/slug'
 import { populatePublishedAt } from '../../hooks/populatePublishedAt'
 import { generatePreviewPath } from '../../utilities/generatePreviewPath'
 import { revalidateDelete, revalidatePage } from './hooks/revalidatePage'
+import { MainBlock } from '../../blocks/MainBlock/config'
+import { GridBlock } from '../../blocks/GridBlock/config'
+import { CultureBlock } from '../../blocks/CultureBlock/config'
+import { GrowBlock } from '../../blocks/GrowBlock/config'
+import { Nolimitslock } from '../../blocks/NolimitsBlock/config'
+import { FormBlock } from '../../blocks/FormBlock/config'
+
 
 import {
   MetaDescriptionField,
@@ -66,16 +73,16 @@ export const Pages: CollectionConfig<'pages'> = {
     {
       type: 'tabs',
       tabs: [
-        {
-          fields: [hero],
-          label: 'Hero',
-        },
+        // {
+        //   fields: [hero],
+        //   label: 'Hero',
+        // },
         {
           fields: [
             {
-              name: 'layout',
+              name: 'Blocks',
               type: 'blocks',
-              blocks: [CallToAction, Content, MediaBlock, Archive, FormBlock],
+              blocks: [MainBlock, GridBlock, CultureBlock, GrowBlock, Nolimitslock, FormBlock],
               required: true,
               admin: {
                 initCollapsed: true,
@@ -130,7 +137,7 @@ export const Pages: CollectionConfig<'pages'> = {
   versions: {
     drafts: {
       autosave: {
-        interval: 100, // We set this interval for optimal live preview
+        interval: 2000, // We set this interval for optimal live preview
       },
       schedulePublish: true,
     },

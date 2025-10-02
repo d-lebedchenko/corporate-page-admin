@@ -10,6 +10,10 @@ export const Footer: GlobalConfig = {
   },
   fields: [
     {
+      name: 'navLabel',
+      type: 'text',
+    },
+    {
       name: 'navItems',
       type: 'array',
       fields: [
@@ -24,6 +28,48 @@ export const Footer: GlobalConfig = {
           RowLabel: '@/Footer/RowLabel#RowLabel',
         },
       },
+    },
+    {
+      name: 'followLabel',
+      type: 'text',
+    },
+    {
+      name: 'followItems',
+      type: 'array',
+      fields: [
+        link({
+          appearances: false,
+        }),
+      ],
+      maxRows: 6,
+      admin: {
+        initCollapsed: true,
+        components: {
+          RowLabel: '@/Footer/RowLabel#RowLabel',
+        },
+      },
+    },
+    {
+      name: 'privacyLink',
+      type: 'group',
+      fields: [
+        link({
+          appearances: false,
+        }),
+      ],
+    },
+    {
+      name: 'termsLink',
+      type: 'group',
+      fields: [
+        link({
+          appearances: false,
+        }),
+      ],
+    },
+    {
+      name: 'rights',
+      type: 'text',
     },
   ],
   hooks: {

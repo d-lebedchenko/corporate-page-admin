@@ -1,5 +1,4 @@
 import type { GlobalConfig } from 'payload'
-
 import { link } from '@/fields/link'
 import { revalidateHeader } from './hooks/revalidateHeader'
 
@@ -10,12 +9,22 @@ export const Header: GlobalConfig = {
   },
   fields: [
     {
-      name: 'navItems',
+      name: 'links',
       type: 'array',
+      label: 'Navigation Links',
       fields: [
-        link({
-          appearances: false,
-        }),
+        link({ appearances: false }), // основна лінка
+        {
+          name: 'subLinks',
+          type: 'array',
+          label: 'Sub Links',
+          fields: [
+            link({ appearances: false }) // підпосилання
+          ],
+          admin: {
+            initCollapsed: true,
+          }
+        }
       ],
       maxRows: 6,
       admin: {
@@ -25,6 +34,28 @@ export const Header: GlobalConfig = {
         },
       },
     },
+    {
+      name: 'socialLabel',
+      type: 'text',
+      label: 'Social Label',
+    },
+    {
+      name: 'social',
+      type: 'array',
+      label: 'Social Links',
+      fields: [
+        link({ appearances: false }),
+        {
+          name: 'image',
+          type: 'upload',
+          relationTo: 'media',
+          label: 'Icon/Image',
+        }
+      ],
+      admin: {
+        initCollapsed: true,
+      }
+    }
   ],
   hooks: {
     afterChange: [revalidateHeader],
