@@ -1,7 +1,7 @@
 import type { Block } from 'payload'
 import { link } from '@/fields/link'
 
-import { defaultLexical } from '@/fields/lexicalCustom'
+// import { defaultLexical } from '@/fields/lexicalCustom'
 
 export const GridBlock: Block = {
   slug: 'grid-block',
@@ -23,11 +23,11 @@ export const GridBlock: Block = {
       label: 'titleGreen',
       required: true,
     },
-    // {
-    //   name: 'subtitle',
-    //   type: 'richText',
-    //   editor: defaultLexical,
-    // },
+    {
+      name: 'text',
+      type: 'richText',
+      label: 'Text',
+    },
     {
       name: 'directionTitle',
       type: 'text',

@@ -384,6 +384,21 @@ export interface User {
 export interface GridBlock {
   title: string;
   titleGreen: string;
+  text?: {
+    root: {
+      type: string;
+      children: {
+        type: string;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
   directionTitle: string;
   directionSubtitle?: string | null;
   schemaTitle: string;
@@ -440,6 +455,7 @@ export interface CultureBlock {
   features?:
     | {
         title?: string | null;
+        text?: string | null;
         id?: string | null;
       }[]
     | null;
@@ -989,6 +1005,7 @@ export interface MainBlockSelect<T extends boolean = true> {
 export interface GridBlockSelect<T extends boolean = true> {
   title?: T;
   titleGreen?: T;
+  text?: T;
   directionTitle?: T;
   directionSubtitle?: T;
   schemaTitle?: T;
@@ -1033,6 +1050,7 @@ export interface CultureBlockSelect<T extends boolean = true> {
     | T
     | {
         title?: T;
+        text?: T;
         id?: T;
       };
   id?: T;
@@ -1839,16 +1857,6 @@ export interface CodeBlock {
   id?: string | null;
   blockName?: string | null;
   blockType: 'code';
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "MediaBlock".
- */
-export interface MediaBlock {
-  media: number | Media;
-  id?: string | null;
-  blockName?: string | null;
-  blockType: 'mediaBlock';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
