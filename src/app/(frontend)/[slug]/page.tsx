@@ -5,7 +5,7 @@ import configPromise from '@payload-config'
 import { getPayload, type RequiredDataFromCollectionSlug } from 'payload'
 import { draftMode } from 'next/headers'
 import React, { cache } from 'react'
-import { homeStatic } from '@/endpoints/seed/home-static'
+// import { homeStatic } from '@/endpoints/seed/home-static'
 
 // import { RenderBlocks } from '@/blocks/RenderBlocks'
 // import { RenderHero } from '@/heros/RenderHero'
@@ -45,34 +45,34 @@ type Args = {
 
 export default async function Page({ params: paramsPromise }: Args) {
   const { isEnabled: draft } = await draftMode()
-  const { slug = 'home' } = await paramsPromise
-  const url = '/' + slug
+  // const { slug = 'home' } = await paramsPromise
+  // const url = '/' + slug
 
-  let page: RequiredDataFromCollectionSlug<'pages'> | null
+  // let page: RequiredDataFromCollectionSlug<'pages'> | null
 
-  page = await queryPageBySlug({
-    slug,
-  })
+  // page = await queryPageBySlug({
+  //   slug,
+  // })
 
   // Remove this code once your website is seeded
-  if (!page && slug === 'home') {
-    page = homeStatic
-  }
+  // if (!page && slug === 'home') {
+  //   page = homeStatic
+  // }
 
-  if (!page) {
-    return <PayloadRedirects url={url} />
-  }
+  // if (!page) {
+  //   return <PayloadRedirects url={url} />
+  // }
 
   // const { hero, layout } = page
 
   return (
     <article className="pt-16 pb-24">
-      <PageClient />
+      {/* <PageClient /> */}
       {/* Allows redirects for valid pages too */}
-      <PayloadRedirects disableNotFound url={url} />
+      {/* <PayloadRedirects disableNotFound url={url} /> */}
 
-      {draft && <LivePreviewListener />}
-
+      {/* {draft && <LivePreviewListener />} */}
+      {/* <div className="test">test</div> */}
       {/* <RenderHero {...hero} />
       <RenderBlocks blocks={layout} /> */}
     </article>

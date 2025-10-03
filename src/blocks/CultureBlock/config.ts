@@ -25,6 +25,11 @@ export const CultureBlock: Block = {
           type: 'text',
           label: 'title',
         },
+        {
+          name: 'text',
+          type: 'text',
+          label: 'text',
+        },
       ],
       admin: {
         initCollapsed: true,
