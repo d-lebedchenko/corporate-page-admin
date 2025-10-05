@@ -27,8 +27,9 @@ RUN corepack enable && corepack prepare pnpm@10.0.0 --activate
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
 
-# build Next.js standalone output
+# Run migrate process
 RUN pnpm payload migrate
+# build Next.js standalone output
 RUN pnpm next build --experimental-build-mode compile
 
 # Production image, copy all the files and run next
