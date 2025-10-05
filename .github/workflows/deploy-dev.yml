@@ -78,15 +78,12 @@ jobs:
 
       - name: Build Docker image
         run: |
-          cat << EOF > .env 
-            PAYLOAD_SECRET=${{ secrets.PAYLOAD_SECRET_DEV }} 
-            NEXT_PUBLIC_SERVER_URL=${{ vars.NEXT_PUBLIC_SERVER_URL_DEV }} 
-            POSTGRES_USER=${{ secrets.POSTGRES_USER_DEV }}
-            POSTGRES_PASSWORD=${{ secrets.POSTGRES_PASSWORD_DEV }} POSTGRES_DB=${{ secrets.POSTGRES_DB }} 
-            DATABASE_URI=postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@${{vars.REMOTE_HOST_DEV}}:5432/${POSTGRES_DB} 
-            EOF
-          docker build -t tentens-admin:latest .
-          rm -rf .env
+            echo "PAYLOAD_SECRET=${{ secrets.PAYLOAD_SECRET_DEV }}" > .env
+            echo "NEXT_PUBLIC_SERVER_URL=${{ vars.NEXT_PUBLIC_SERVER_URL_DEV }}" >> .env
+            echo "DATABASE_URI=postgresql://${{ secrets.POSTGRES_USER_DEV }}:${{ secrets.POSTGRES_PASSWORD_DEV }}@${{ vars.REMOTE_HOST_DEV }}:5432/${{ secrets.POSTGRES_DB_DEV }}" >> .env
+
+            docker build -t tentens-admin:latest .
+            rm -f .env
 
       - name: Save Docker image to tarball
         run: docker save tentens-admin:latest | gzip > tentens-admin.tar.gz
@@ -99,7 +96,7 @@ jobs:
           key: ${{ secrets.SSH_PRIVATE_KEY_DEV }}
           port: 22
           source: "tentens-admin.tar.gz"
-          target: "/opt/tentens-front"
+          target: "/opt/tentens-admin"
 
       - name: Deploy on remote server via SSH
         uses: appleboy/ssh-action@v1.0.3
@@ -110,7 +107,7 @@ jobs:
           port: 22
           script: |
             set -e
-            cd /opt/tentens-front
+            cd /opt/tentens-admin
             docker load < tentens-admin.tar.gz
             rm tentens-admin.tar.gz
             docker compose up -d payload
