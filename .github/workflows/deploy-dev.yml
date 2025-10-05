@@ -1,0 +1,129 @@
+name: Build and Deploy Frontend
+
+on:
+  push:
+    branches:
+      - dev/main
+
+jobs:
+  build_and_deploy_dev:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+
+      - name: Set up DigitalOcean doctl
+        uses: digitalocean/action-doctl@v2
+        with:
+          token: ${{ secrets.DO_DEV_API_TOKEN }} # Використовуємо ваш DO API токен
+
+      - name: Get GitHub Runner IP Address
+        id: get_ip
+        run: |
+          RUNNER_IP=$(curl -s https://api.ipify.org)
+          echo "Public Runner IP: $RUNNER_IP"
+          # Зберігаємо IP для подальших кроків
+          echo "RUNNER_IP=$RUNNER_IP" >> $GITHUB_ENV
+      
+      - name: Add Runner IP to DigitalOcean Firewall
+        run: |
+          doctl compute firewall add-rules ${{secrets.DO_FIREWALL_DEV_ID}} \
+            --inbound-rules "protocol:tcp,ports:22,address:${{ env.RUNNER_IP }}/32"
+          doctl compute firewall add-rules ${{secrets.DO_FIREWALL_DEV_ID}} \
+            --inbound-rules "protocol:tcp,ports:5432,address:${{ env.RUNNER_IP }}/32"
+          echo "Firewall rule added for IP: ${{ env.RUNNER_IP }}"
+
+      - name: Set up SSH
+        uses: webfactory/ssh-agent@v0.9.0
+        with:
+          ssh-private-key: ${{ secrets.SSH_PRIVATE_KEY_DEV }}
+
+      - name: Add remote host to known_hosts
+        run: |
+          mkdir -p ~/.ssh
+          ssh-keyscan -H ${{ vars.REMOTE_HOST_DEV }} >> ~/.ssh/known_hosts
+      
+      - name: Ensure target directory exists on remote
+        uses: appleboy/ssh-action@v1.0.3
+        with:
+          host: ${{ vars.REMOTE_HOST_DEV }}
+          username: ${{ secrets.REMOTE_USER_DEV }}
+          key: ${{ secrets.SSH_PRIVATE_KEY_DEV }}
+          port: 22
+          script: |
+            set -e
+            mkdir -p /opt/tentens-admin
+
+      - name: Copy  compose file to server
+        uses: appleboy/scp-action@v0.1.7
+        with:
+          host: ${{ vars.REMOTE_HOST_DEV }}
+          username: ${{ secrets.REMOTE_USER_DEV }}
+          key: ${{ secrets.SSH_PRIVATE_KEY_DEV }}
+          port: 22
+          source: "docker-compose.yml"
+          target: "/opt/tentens-admin"
+
+      - name: Run PostgreSQL on remote server via SSH
+        uses: appleboy/ssh-action@v1.0.3
+        with:
+          host: ${{ vars.REMOTE_HOST_DEV }}
+          username: ${{ secrets.REMOTE_USER_DEV }}
+          key: ${{ secrets.SSH_PRIVATE_KEY_DEV }}
+          port: 22
+          script: |
+            set -e
+            cd /opt/tentens-admin
+            docker compose up -d postgres
+
+      - name: Build Docker image
+        run: |
+          cat << EOF > .env 
+            PAYLOAD_SECRET=${{ secrets.PAYLOAD_SECRET_DEV }} 
+            NEXT_PUBLIC_SERVER_URL=${{ vars.NEXT_PUBLIC_SERVER_URL_DEV }} 
+            POSTGRES_USER=${{ secrets.POSTGRES_USER_DEV }}
+            POSTGRES_PASSWORD=${{ secrets.POSTGRES_PASSWORD_DEV }} POSTGRES_DB=${{ secrets.POSTGRES_DB }} 
+            DATABASE_URI=postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@${{vars.REMOTE_HOST_DEV}}:5432/${POSTGRES_DB} 
+            EOF
+          docker build -t tentens-admin:latest .
+          rm -rf .env
+
+      - name: Save Docker image to tarball
+        run: docker save tentens-admin:latest | gzip > tentens-admin.tar.gz
+    
+      - name: Copy image and compose file to server
+        uses: appleboy/scp-action@v0.1.7
+        with:
+          host: ${{ vars.REMOTE_HOST_DEV }}
+          username: ${{ secrets.REMOTE_USER_DEV }}
+          key: ${{ secrets.SSH_PRIVATE_KEY_DEV }}
+          port: 22
+          source: "tentens-admin.tar.gz"
+          target: "/opt/tentens-front"
+
+      - name: Deploy on remote server via SSH
+        uses: appleboy/ssh-action@v1.0.3
+        with:
+          host: ${{ vars.REMOTE_HOST_DEV }}
+          username: ${{ secrets.REMOTE_USER_DEV }}
+          key: ${{ secrets.SSH_PRIVATE_KEY_DEV }}
+          port: 22
+          script: |
+            set -e
+            cd /opt/tentens-front
+            docker load < tentens-admin.tar.gz
+            rm tentens-admin.tar.gz
+            docker compose up -d payload
+            docker image prune -f
+
+      - name: Remove Runner IP from DigitalOcean Firewall
+        if: always()
+        run: |
+          doctl compute firewall remove-rules ${{secrets.DO_FIREWALL_DEV_ID}} \
+            --inbound-rules "protocol:tcp,ports:22,address:${{ env.RUNNER_IP }}/32"
+          doctl compute firewall remove-rules ${{secrets.DO_FIREWALL_DEV_ID}} \
+            --inbound-rules "protocol:tcp,ports:5432,address:${{ env.RUNNER_IP }}/32"
+          echo "Firewall rule removed for IP: ${{ env.RUNNER_IP }}"
+
+      - name: URL Info
+        run: echo "https://tentens-dev.brights.cloud/"
