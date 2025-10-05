@@ -12,7 +12,7 @@ WORKDIR /app
 # cache pnpm store between builds
 RUN corepack enable && corepack prepare pnpm@10.0.0 --activate
 
-COPY package.json yarn.lock* package-lock.json* pnpm-lock.yaml* ./
+COPY package.json yarn.lock*  pnpm-lock.yaml* ./
 
 # use BuildKit cache mount for pnpm store
 RUN --mount=type=cache,id=pnpm-store,target=/root/.pnpm-store \
@@ -28,6 +28,7 @@ COPY --from=deps /app/node_modules ./node_modules
 COPY . .
 
 # build Next.js standalone output
+RUN pnpm payload migrate
 RUN pnpm next build --experimental-build-mode compile
 
 # Production image, copy all the files and run next
@@ -43,7 +44,6 @@ USER node
 # copy only what's needed to run
 COPY --from=builder --chown=node:node /app/.next/standalone ./
 COPY --from=builder --chown=node:node /app/.next/static ./.next/static
-COPY --from=builder --chown=node:node /app/public ./public
 
 EXPOSE 3000
 
