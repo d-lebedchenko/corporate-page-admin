@@ -12,11 +12,10 @@ WORKDIR /app
 # cache pnpm store between builds
 RUN corepack enable && corepack prepare pnpm@10.0.0 --activate
 
-COPY package.json yarn.lock*  pnpm-lock.yaml* ./
+COPY package.json yarn.lock*  ./
 
 # use BuildKit cache mount for pnpm store
-RUN --mount=type=cache,id=pnpm-store,target=/root/.pnpm-store \
-    pnpm install --frozen-lockfile
+RUN yarn install --frozen-lockfile
 
 # Rebuild the source code only when needed
 FROM node:${NODE_VERSION}-alpine AS builder
@@ -27,10 +26,9 @@ RUN corepack enable && corepack prepare pnpm@10.0.0 --activate
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
 
-# Run migrate process
-RUN pnpm payload migrate
 # build Next.js standalone output
-RUN pnpm next build --experimental-build-mode compile
+ENV NEXT_TELEMETRY_DISABLED=1
+RUN yarn build
 
 # Production image, copy all the files and run next
 FROM node:${NODE_VERSION}-alpine AS runner
