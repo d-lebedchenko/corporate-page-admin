@@ -123,4 +123,4 @@ jobs:
           echo "Firewall rule removed for IP: ${{ env.RUNNER_IP }}"
 
       - name: URL Info
-        run: echo "https://tentens-dev.brights.cloud/"
+        run: echo "https://tentens-admin-dev.brights.cloud/"
