@@ -23,6 +23,12 @@ export const MainBlock: Block = {
       label: 'Subtitle',
     },
     {
+      name: 'image',
+      type: 'upload',
+      relationTo: 'media',
+      label: 'Image',
+    },
+    {
       name: 'text',
       type: 'textarea',
       label: 'Text',
