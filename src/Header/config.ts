@@ -9,6 +9,12 @@ export const Header: GlobalConfig = {
   },
   fields: [
     {
+      name: 'logo',
+      type: 'upload',
+      relationTo: 'media',
+      label: 'Logo',
+    },
+    {
       name: 'links',
       type: 'array',
       label: 'Navigation Links',
