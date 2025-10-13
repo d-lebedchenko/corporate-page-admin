@@ -44,6 +44,7 @@ export const Header: GlobalConfig = {
       name: 'socialLabel',
       type: 'text',
       label: 'Social Label',
+      localized: true,
     },
     {
       name: 'social',

@@ -1,0 +1,75 @@
+import type { Block } from 'payload'
+
+export const MatricesGridBlock: Block = {
+  slug: 'mgb',
+  interfaceName: 'MatricesGridBlock',
+  labels: {
+    singular: 'MatricesGridBlock',
+    plural: 'MatricesGridBlock',
+  },
+  dbName: 'mgb',
+  fields: [
+    {
+      name: 'categories',
+      type: 'array',
+      label: 'Категорії Матриці',
+      dbName: 'mcats', 
+      minRows: 1,
+      fields: [
+        {
+          name: 'title',
+          type: 'text',
+          label: 'Заголовок Категорії',
+          required: true,
+          localized: true,
+        },
+        {
+          name: 'subcategories',
+          type: 'array',
+          label: 'Підкатегорії',
+          dbName: 'msub', 
+          minRows: 1,
+          fields: [
+            {
+              name: 'title',
+              type: 'text',
+              label: 'Заголовок Підкатегорії',
+              required: true,
+              localized: true,
+            },
+            {
+              name: 'list',
+              type: 'array',
+              label: 'Елементи Списку',
+              dbName: 'mlist', 
+              minRows: 1,
+              fields: [
+                {
+                  name: 'title',
+                  type: 'text',
+                  label: 'Заголовок Елемента',
+                  required: true,
+                  localized: true,
+                },
+                {
+                  name: 'textL',
+                  type: 'richText',
+                  label: 'Текст (Ліва Колонка)',
+                  required: true,
+                  localized: true,
+                },
+                {
+                  name: 'textR',
+                  type: 'richText',
+                  label: 'Текст (Права Колонка)',
+                  required: true,
+                  localized: true,
+                },
+              ],
+            },
+          ],
+        },
+      ],
+    },
+  ],
+}

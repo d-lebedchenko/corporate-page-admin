@@ -1,8 +1,6 @@
 import type { Block } from 'payload'
 import { link } from '@/fields/link'
 
-import { defaultLexical } from '@/fields/lexicalCustom'
-
 export const MainBlock: Block = {
   slug: 'main-block',
   interfaceName: 'MainBlock',
@@ -16,11 +14,13 @@ export const MainBlock: Block = {
       type: 'text',
       label: 'Title',
       required: true,
+      localized: true,
     },
     {
       name: 'subtitle',
       type: 'text',
       label: 'Subtitle',
+      localized: true,
     },
     {
       name: 'image',
@@ -32,15 +32,17 @@ export const MainBlock: Block = {
       name: 'text',
       type: 'textarea',
       label: 'Text',
+      localized: true,
     },
     {
       name: 'runningText',
       type: 'text',
       label: 'Running Text',
+      localized: true,
     },
     link({
       appearances: false,
-      overrides: { name: 'button' }, // тут переіменовуємо group
+      overrides: { name: 'button' },
     }),
   ],
 }

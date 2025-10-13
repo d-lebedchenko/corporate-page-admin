@@ -12,6 +12,7 @@ export const Footer: GlobalConfig = {
     {
       name: 'navLabel',
       type: 'text',
+      localized: true,
     },
     {
       name: 'navItems',
@@ -32,6 +33,7 @@ export const Footer: GlobalConfig = {
     {
       name: 'followLabel',
       type: 'text',
+      localized: true,
     },
     {
       name: 'followItems',
@@ -70,6 +72,7 @@ export const Footer: GlobalConfig = {
     {
       name: 'rights',
       type: 'text',
+      localized: true,
     },
   ],
   hooks: {

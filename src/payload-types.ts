@@ -68,6 +68,7 @@ export interface Config {
   blocks: {};
   collections: {
     pages: Page;
+    'career-pages': CareerPage;
     posts: Post;
     media: Media;
     categories: Category;
@@ -84,6 +85,7 @@ export interface Config {
   collectionsJoins: {};
   collectionsSelect: {
     pages: PagesSelect<false> | PagesSelect<true>;
+    'career-pages': CareerPagesSelect<false> | CareerPagesSelect<true>;
     posts: PostsSelect<false> | PostsSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
     categories: CategoriesSelect<false> | CategoriesSelect<true>;
@@ -108,7 +110,7 @@ export interface Config {
     header: HeaderSelect<false> | HeaderSelect<true>;
     footer: FooterSelect<false> | FooterSelect<true>;
   };
-  locale: null;
+  locale: 'uk' | 'en';
   user: User & {
     collection: 'users';
   };
@@ -506,6 +508,138 @@ export interface FormBlock {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "career-pages".
+ */
+export interface CareerPage {
+  id: number;
+  title: string;
+  Blocks: (
+    | MainBlock
+    | GridBlock
+    | CultureBlock
+    | GrowBlock
+    | Nolimitslock
+    | FormBlock
+    | MatricesGridBlock
+    | BreadcrumbsBlock
+    | MatricesMainBlock
+  )[];
+  meta?: {
+    title?: string | null;
+    /**
+     * Maximum upload file size: 12MB. Recommended file size for images is <500KB.
+     */
+    image?: (number | null) | Media;
+    description?: string | null;
+  };
+  publishedAt?: string | null;
+  /**
+   * Введіть повний шлях сторінки, включаючи слеші, але без початкового "/"
+   */
+  slug: string;
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "MatricesGridBlock".
+ */
+export interface MatricesGridBlock {
+  categories?:
+    | {
+        title: string;
+        subcategories?:
+          | {
+              title: string;
+              list?:
+                | {
+                    title: string;
+                    textL: {
+                      root: {
+                        type: string;
+                        children: {
+                          type: string;
+                          version: number;
+                          [k: string]: unknown;
+                        }[];
+                        direction: ('ltr' | 'rtl') | null;
+                        format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+                        indent: number;
+                        version: number;
+                      };
+                      [k: string]: unknown;
+                    };
+                    textR: {
+                      root: {
+                        type: string;
+                        children: {
+                          type: string;
+                          version: number;
+                          [k: string]: unknown;
+                        }[];
+                        direction: ('ltr' | 'rtl') | null;
+                        format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+                        indent: number;
+                        version: number;
+                      };
+                      [k: string]: unknown;
+                    };
+                    id?: string | null;
+                  }[]
+                | null;
+              id?: string | null;
+            }[]
+          | null;
+        id?: string | null;
+      }[]
+    | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'mgb';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "BreadcrumbsBlock".
+ */
+export interface BreadcrumbsBlock {
+  list?:
+    | {
+        link: {
+          type?: ('reference' | 'custom') | null;
+          newTab?: boolean | null;
+          reference?:
+            | ({
+                relationTo: 'pages';
+                value: number | Page;
+              } | null)
+            | ({
+                relationTo: 'posts';
+                value: number | Post;
+              } | null);
+          url?: string | null;
+          label: string;
+        };
+        id?: string | null;
+      }[]
+    | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'breadcrumbs';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "MatricesMainBlock".
+ */
+export interface MatricesMainBlock {
+  title: string;
+  image?: (number | null) | Media;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'matrices-main-block';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "redirects".
  */
 export interface Redirect {
@@ -856,6 +990,10 @@ export interface PayloadLockedDocument {
         value: number | Page;
       } | null)
     | ({
+        relationTo: 'career-pages';
+        value: number | CareerPage;
+      } | null)
+    | ({
         relationTo: 'posts';
         value: number | Post;
       } | null)
@@ -1086,6 +1224,98 @@ export interface FormBlockSelect<T extends boolean = true> {
   file?: T;
   fileHint?: T;
   btnText?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "career-pages_select".
+ */
+export interface CareerPagesSelect<T extends boolean = true> {
+  title?: T;
+  Blocks?:
+    | T
+    | {
+        'main-block'?: T | MainBlockSelect<T>;
+        'grid-block'?: T | GridBlockSelect<T>;
+        culture?: T | CultureBlockSelect<T>;
+        'grow-block'?: T | GrowBlockSelect<T>;
+        'nolimits-block'?: T | NolimitslockSelect<T>;
+        'form-block'?: T | FormBlockSelect<T>;
+        mgb?: T | MatricesGridBlockSelect<T>;
+        breadcrumbs?: T | BreadcrumbsBlockSelect<T>;
+        'matrices-main-block'?: T | MatricesMainBlockSelect<T>;
+      };
+  meta?:
+    | T
+    | {
+        title?: T;
+        image?: T;
+        description?: T;
+      };
+  publishedAt?: T;
+  slug?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "MatricesGridBlock_select".
+ */
+export interface MatricesGridBlockSelect<T extends boolean = true> {
+  categories?:
+    | T
+    | {
+        title?: T;
+        subcategories?:
+          | T
+          | {
+              title?: T;
+              list?:
+                | T
+                | {
+                    title?: T;
+                    textL?: T;
+                    textR?: T;
+                    id?: T;
+                  };
+              id?: T;
+            };
+        id?: T;
+      };
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "BreadcrumbsBlock_select".
+ */
+export interface BreadcrumbsBlockSelect<T extends boolean = true> {
+  list?:
+    | T
+    | {
+        link?:
+          | T
+          | {
+              type?: T;
+              newTab?: T;
+              reference?: T;
+              url?: T;
+              label?: T;
+            };
+        id?: T;
+      };
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "MatricesMainBlock_select".
+ */
+export interface MatricesMainBlockSelect<T extends boolean = true> {
+  title?: T;
+  image?: T;
   id?: T;
   blockName?: T;
 }
@@ -1800,6 +2030,10 @@ export interface TaskSchedulePublish {
       | ({
           relationTo: 'pages';
           value: number | Page;
+        } | null)
+      | ({
+          relationTo: 'career-pages';
+          value: number | CareerPage;
         } | null)
       | ({
           relationTo: 'posts';
