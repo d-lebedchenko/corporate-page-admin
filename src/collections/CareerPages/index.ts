@@ -9,12 +9,13 @@ import { generatePreviewPath } from '../../utilities/generatePreviewPath'
 import { MainBlock } from '../../blocks/MainBlock/config'
 import { GridBlock } from '../../blocks/GridBlock/config'
 import { CultureBlock } from '../../blocks/CultureBlock/config'
-import { GrowBlock } from '../../blocks/GrowBlock/config'
+import { ContentImageBlock } from '../../blocks/ContentImageBlock/config'
 import { Nolimitslock } from '../../blocks/NolimitsBlock/config'
 import { FormBlock } from '../../blocks/FormBlock/config'
 import { MatricesGridBlock } from '@/blocks/MatricesGridBlock/config'
 import { BreadcrumbsBlock } from '@/blocks/Breadcrumbs/config'
 import { MatricesMainBlock } from '@/blocks/MatricesMainBlock/config'
+import { CareerMainBlock } from '@/blocks/CareerMain/config'
 
 import {
   MetaDescriptionField,
@@ -76,12 +77,13 @@ export const CareerPages: CollectionConfig<'pages'> = {
                 MainBlock,
                 GridBlock,
                 CultureBlock,
-                GrowBlock,
+                ContentImageBlock,
                 Nolimitslock,
                 FormBlock,
                 MatricesGridBlock,
                 BreadcrumbsBlock,
                 MatricesMainBlock,
+                CareerMainBlock,
               ],
               required: true,
               admin: {
@@ -129,7 +131,7 @@ export const CareerPages: CollectionConfig<'pages'> = {
       type: 'text',
       label: 'Full URL Slug (e.g., career/matrices)',
       required: true,
-      unique: true, // Забезпечуємо унікальність повного шляху
+      unique: true,
       admin: {
         description: 'Введіть повний шлях сторінки, включаючи слеші, але без початкового "/"',
         position: 'sidebar',

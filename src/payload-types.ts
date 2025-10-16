@@ -150,7 +150,7 @@ export interface UserAuthOperations {
 export interface Page {
   id: number;
   title: string;
-  Blocks: (MainBlock | GridBlock | CultureBlock | GrowBlock | Nolimitslock | FormBlock)[];
+  Blocks: (MainBlock | GridBlock | CultureBlock | ContentImageBlock | Nolimitslock | FormBlock)[];
   meta?: {
     title?: string | null;
     /**
@@ -453,11 +453,26 @@ export interface CultureBlock {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "GrowBlock".
+ * via the `definition` "ContentImageBlock".
  */
-export interface GrowBlock {
-  title?: string | null;
+export interface ContentImageBlock {
+  title: string;
   subtitle?: string | null;
+  text: {
+    root: {
+      type: string;
+      children: {
+        type: string;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  };
   button: {
     type?: ('reference' | 'custom') | null;
     newTab?: boolean | null;
@@ -473,10 +488,10 @@ export interface GrowBlock {
     url?: string | null;
     label: string;
   };
-  image?: (number | null) | Media;
+  image: number | Media;
   id?: string | null;
   blockName?: string | null;
-  blockType: 'grow-block';
+  blockType: 'content-image-block';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -517,12 +532,13 @@ export interface CareerPage {
     | MainBlock
     | GridBlock
     | CultureBlock
-    | GrowBlock
+    | ContentImageBlock
     | Nolimitslock
     | FormBlock
     | MatricesGridBlock
     | BreadcrumbsBlock
     | MatricesMainBlock
+    | CareerMainBlock
   )[];
   meta?: {
     title?: string | null;
@@ -637,6 +653,19 @@ export interface MatricesMainBlock {
   id?: string | null;
   blockName?: string | null;
   blockType: 'matrices-main-block';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "CareerMainBlock".
+ */
+export interface CareerMainBlock {
+  title: string;
+  titleGreen: string;
+  subtitle: string;
+  image?: (number | null) | Media;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'career-main-block';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -1083,7 +1112,7 @@ export interface PagesSelect<T extends boolean = true> {
         'main-block'?: T | MainBlockSelect<T>;
         'grid-block'?: T | GridBlockSelect<T>;
         culture?: T | CultureBlockSelect<T>;
-        'grow-block'?: T | GrowBlockSelect<T>;
+        'content-image-block'?: T | ContentImageBlockSelect<T>;
         'nolimits-block'?: T | NolimitslockSelect<T>;
         'form-block'?: T | FormBlockSelect<T>;
       };
@@ -1183,11 +1212,12 @@ export interface CultureBlockSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "GrowBlock_select".
+ * via the `definition` "ContentImageBlock_select".
  */
-export interface GrowBlockSelect<T extends boolean = true> {
+export interface ContentImageBlockSelect<T extends boolean = true> {
   title?: T;
   subtitle?: T;
+  text?: T;
   button?:
     | T
     | {
@@ -1239,12 +1269,13 @@ export interface CareerPagesSelect<T extends boolean = true> {
         'main-block'?: T | MainBlockSelect<T>;
         'grid-block'?: T | GridBlockSelect<T>;
         culture?: T | CultureBlockSelect<T>;
-        'grow-block'?: T | GrowBlockSelect<T>;
+        'content-image-block'?: T | ContentImageBlockSelect<T>;
         'nolimits-block'?: T | NolimitslockSelect<T>;
         'form-block'?: T | FormBlockSelect<T>;
         mgb?: T | MatricesGridBlockSelect<T>;
         breadcrumbs?: T | BreadcrumbsBlockSelect<T>;
         'matrices-main-block'?: T | MatricesMainBlockSelect<T>;
+        'career-main-block'?: T | CareerMainBlockSelect<T>;
       };
   meta?:
     | T
@@ -1315,6 +1346,18 @@ export interface BreadcrumbsBlockSelect<T extends boolean = true> {
  */
 export interface MatricesMainBlockSelect<T extends boolean = true> {
   title?: T;
+  image?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "CareerMainBlock_select".
+ */
+export interface CareerMainBlockSelect<T extends boolean = true> {
+  title?: T;
+  titleGreen?: T;
+  subtitle?: T;
   image?: T;
   id?: T;
   blockName?: T;

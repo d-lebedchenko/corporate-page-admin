@@ -15,10 +15,9 @@ import { revalidateDelete, revalidatePage } from './hooks/revalidatePage'
 import { MainBlock } from '../../blocks/MainBlock/config'
 import { GridBlock } from '../../blocks/GridBlock/config'
 import { CultureBlock } from '../../blocks/CultureBlock/config'
-import { GrowBlock } from '../../blocks/GrowBlock/config'
+import { ContentImageBlock } from '../../blocks/ContentImageBlock/config'
 import { Nolimitslock } from '../../blocks/NolimitsBlock/config'
 import { FormBlock } from '../../blocks/FormBlock/config'
-
 
 import {
   MetaDescriptionField,
@@ -82,7 +81,14 @@ export const Pages: CollectionConfig<'pages'> = {
             {
               name: 'Blocks',
               type: 'blocks',
-              blocks: [MainBlock, GridBlock, CultureBlock, GrowBlock, Nolimitslock, FormBlock],
+              blocks: [
+                MainBlock,
+                GridBlock,
+                CultureBlock,
+                ContentImageBlock,
+                Nolimitslock,
+                FormBlock,
+              ],
               required: true,
               admin: {
                 initCollapsed: true,
