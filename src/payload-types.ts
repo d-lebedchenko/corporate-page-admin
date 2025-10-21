@@ -539,6 +539,9 @@ export interface CareerPage {
     | BreadcrumbsBlock
     | MatricesMainBlock
     | CareerMainBlock
+    | CareerStatsBlock
+    | CareerGridBlock
+    | CareerStickySlider
   )[];
   meta?: {
     title?: string | null;
@@ -666,6 +669,76 @@ export interface CareerMainBlock {
   id?: string | null;
   blockName?: string | null;
   blockType: 'career-main-block';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "CareerStatsBlock".
+ */
+export interface CareerStatsBlock {
+  title: string;
+  text: {
+    root: {
+      type: string;
+      children: {
+        type: string;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  };
+  image: number | Media;
+  growTitle: string;
+  growSubtitle: string;
+  expertsTitle: string;
+  expertsSubtitle: string;
+  employeesTitle: string;
+  employeesSubtitle: string;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'career-stats';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "CareerGridBlock".
+ */
+export interface CareerGridBlock {
+  title: string;
+  frameworkTitle: string;
+  frameworkText: string;
+  communitiesTitle: string;
+  communitiesText: string;
+  systemTitle: string;
+  systemText: string;
+  supportTitle: string;
+  supportText: string;
+  clubsTitle: string;
+  clubsText: string;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'career-grid';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "CareerStickySlider".
+ */
+export interface CareerStickySlider {
+  title: string;
+  subTitle: string;
+  icon: number | Media;
+  slides?:
+    | {
+        image: number | Media;
+        id?: string | null;
+      }[]
+    | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'career-sticky-slider';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -1276,6 +1349,9 @@ export interface CareerPagesSelect<T extends boolean = true> {
         breadcrumbs?: T | BreadcrumbsBlockSelect<T>;
         'matrices-main-block'?: T | MatricesMainBlockSelect<T>;
         'career-main-block'?: T | CareerMainBlockSelect<T>;
+        'career-stats'?: T | CareerStatsBlockSelect<T>;
+        'career-grid'?: T | CareerGridBlockSelect<T>;
+        'career-sticky-slider'?: T | CareerStickySliderSelect<T>;
       };
   meta?:
     | T
@@ -1359,6 +1435,59 @@ export interface CareerMainBlockSelect<T extends boolean = true> {
   titleGreen?: T;
   subtitle?: T;
   image?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "CareerStatsBlock_select".
+ */
+export interface CareerStatsBlockSelect<T extends boolean = true> {
+  title?: T;
+  text?: T;
+  image?: T;
+  growTitle?: T;
+  growSubtitle?: T;
+  expertsTitle?: T;
+  expertsSubtitle?: T;
+  employeesTitle?: T;
+  employeesSubtitle?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "CareerGridBlock_select".
+ */
+export interface CareerGridBlockSelect<T extends boolean = true> {
+  title?: T;
+  frameworkTitle?: T;
+  frameworkText?: T;
+  communitiesTitle?: T;
+  communitiesText?: T;
+  systemTitle?: T;
+  systemText?: T;
+  supportTitle?: T;
+  supportText?: T;
+  clubsTitle?: T;
+  clubsText?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "CareerStickySlider_select".
+ */
+export interface CareerStickySliderSelect<T extends boolean = true> {
+  title?: T;
+  subTitle?: T;
+  icon?: T;
+  slides?:
+    | T
+    | {
+        image?: T;
+        id?: T;
+      };
   id?: T;
   blockName?: T;
 }
