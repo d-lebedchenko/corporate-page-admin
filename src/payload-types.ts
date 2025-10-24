@@ -150,7 +150,7 @@ export interface UserAuthOperations {
 export interface Page {
   id: number;
   title: string;
-  Blocks: (MainBlock | GridBlock | CultureBlock | ContentImageBlock | Nolimitslock | FormBlock)[];
+  Blocks: (MainBlock | GridBlock | CultureBlock | ContentImageBlock | Nolimitslock | FormBlock | HeroAboutUsBlock)[];
   meta?: {
     title?: string | null;
     /**
@@ -646,6 +646,38 @@ export interface CareerStickySlider {
   id?: string | null;
   blockName?: string | null;
   blockType: 'career-sticky-slider';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "HeroAboutUsBlock".
+ */
+export interface HeroAboutUsBlock {
+  title?: string | null;
+  marquee?:
+    | {
+        label: string;
+        id?: string | null;
+      }[]
+    | null;
+  text: {
+    root: {
+      type: string;
+      children: {
+        type: string;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  };
+  image: number | Media;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'hero-about-us-block';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -1188,6 +1220,7 @@ export interface PagesSelect<T extends boolean = true> {
         'content-image-block'?: T | ContentImageBlockSelect<T>;
         'nolimits-block'?: T | NolimitslockSelect<T>;
         'form-block'?: T | FormBlockSelect<T>;
+        'hero-about-us-block'?: T | HeroAboutUsBlockSelect<T>;
       };
   meta?:
     | T
@@ -1327,6 +1360,23 @@ export interface FormBlockSelect<T extends boolean = true> {
   file?: T;
   fileHint?: T;
   btnText?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "HeroAboutUsBlock_select".
+ */
+export interface HeroAboutUsBlockSelect<T extends boolean = true> {
+  title?: T;
+  marquee?:
+    | T
+    | {
+        label?: T;
+        id?: T;
+      };
+  text?: T;
+  image?: T;
   id?: T;
   blockName?: T;
 }

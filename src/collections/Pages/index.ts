@@ -18,6 +18,7 @@ import { CultureBlock } from '../../blocks/CultureBlock/config'
 import { ContentImageBlock } from '../../blocks/ContentImageBlock/config'
 import { Nolimitslock } from '../../blocks/NolimitsBlock/config'
 import { FormBlock } from '../../blocks/FormBlock/config'
+import { HeroAboutUsBlock } from '../../blocks/HeroAboutUsBlock/config'
 
 import {
   MetaDescriptionField,
@@ -88,6 +89,7 @@ export const Pages: CollectionConfig<'pages'> = {
                 ContentImageBlock,
                 Nolimitslock,
                 FormBlock,
+                HeroAboutUsBlock,
               ],
               required: true,
               admin: {
