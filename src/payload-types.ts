@@ -185,8 +185,8 @@ export interface MainBlock {
           value: number | Page;
         } | null)
       | ({
-          relationTo: 'posts';
-          value: number | Post;
+          relationTo: 'career-pages';
+          value: number | CareerPage;
         } | null);
     url?: string | null;
     label: string;
@@ -274,29 +274,26 @@ export interface Media {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "posts".
+ * via the `definition` "career-pages".
  */
-export interface Post {
+export interface CareerPage {
   id: number;
   title: string;
-  heroImage?: (number | null) | Media;
-  content: {
-    root: {
-      type: string;
-      children: {
-        type: string;
-        version: number;
-        [k: string]: unknown;
-      }[];
-      direction: ('ltr' | 'rtl') | null;
-      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
-      indent: number;
-      version: number;
-    };
-    [k: string]: unknown;
-  };
-  relatedPosts?: (number | Post)[] | null;
-  categories?: (number | Category)[] | null;
+  Blocks: (
+    | MainBlock
+    | GridBlock
+    | CultureBlock
+    | ContentImageBlock
+    | Nolimitslock
+    | FormBlock
+    | MatricesGridBlock
+    | BreadcrumbsBlock
+    | MatricesMainBlock
+    | CareerMainBlock
+    | CareerStatsBlock
+    | CareerGridBlock
+    | CareerStickySlider
+  )[];
   meta?: {
     title?: string | null;
     /**
@@ -306,64 +303,13 @@ export interface Post {
     description?: string | null;
   };
   publishedAt?: string | null;
-  authors?: (number | User)[] | null;
-  populatedAuthors?:
-    | {
-        id?: string | null;
-        name?: string | null;
-      }[]
-    | null;
-  slug?: string | null;
-  slugLock?: boolean | null;
+  /**
+   * Введіть повний шлях сторінки, включаючи слеші, але без початкового "/"
+   */
+  slug: string;
   updatedAt: string;
   createdAt: string;
   _status?: ('draft' | 'published') | null;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "categories".
- */
-export interface Category {
-  id: number;
-  title: string;
-  slug?: string | null;
-  slugLock?: boolean | null;
-  parent?: (number | null) | Category;
-  breadcrumbs?:
-    | {
-        doc?: (number | null) | Category;
-        url?: string | null;
-        label?: string | null;
-        id?: string | null;
-      }[]
-    | null;
-  updatedAt: string;
-  createdAt: string;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "users".
- */
-export interface User {
-  id: number;
-  name?: string | null;
-  updatedAt: string;
-  createdAt: string;
-  email: string;
-  resetPasswordToken?: string | null;
-  resetPasswordExpiration?: string | null;
-  salt?: string | null;
-  hash?: string | null;
-  loginAttempts?: number | null;
-  lockUntil?: string | null;
-  sessions?:
-    | {
-        id: string;
-        createdAt?: string | null;
-        expiresAt: string;
-      }[]
-    | null;
-  password?: string | null;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -402,8 +348,8 @@ export interface GridBlock {
           value: number | Page;
         } | null)
       | ({
-          relationTo: 'posts';
-          value: number | Post;
+          relationTo: 'career-pages';
+          value: number | CareerPage;
         } | null);
     url?: string | null;
     label: string;
@@ -419,8 +365,8 @@ export interface GridBlock {
                 value: number | Page;
               } | null)
             | ({
-                relationTo: 'posts';
-                value: number | Post;
+                relationTo: 'career-pages';
+                value: number | CareerPage;
               } | null);
           url?: string | null;
           label: string;
@@ -482,8 +428,8 @@ export interface ContentImageBlock {
           value: number | Page;
         } | null)
       | ({
-          relationTo: 'posts';
-          value: number | Post;
+          relationTo: 'career-pages';
+          value: number | CareerPage;
         } | null);
     url?: string | null;
     label: string;
@@ -520,45 +466,6 @@ export interface FormBlock {
   id?: string | null;
   blockName?: string | null;
   blockType: 'form-block';
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "career-pages".
- */
-export interface CareerPage {
-  id: number;
-  title: string;
-  Blocks: (
-    | MainBlock
-    | GridBlock
-    | CultureBlock
-    | ContentImageBlock
-    | Nolimitslock
-    | FormBlock
-    | MatricesGridBlock
-    | BreadcrumbsBlock
-    | MatricesMainBlock
-    | CareerMainBlock
-    | CareerStatsBlock
-    | CareerGridBlock
-    | CareerStickySlider
-  )[];
-  meta?: {
-    title?: string | null;
-    /**
-     * Maximum upload file size: 12MB. Recommended file size for images is <500KB.
-     */
-    image?: (number | null) | Media;
-    description?: string | null;
-  };
-  publishedAt?: string | null;
-  /**
-   * Введіть повний шлях сторінки, включаючи слеші, але без початкового "/"
-   */
-  slug: string;
-  updatedAt: string;
-  createdAt: string;
-  _status?: ('draft' | 'published') | null;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -633,8 +540,8 @@ export interface BreadcrumbsBlock {
                 value: number | Page;
               } | null)
             | ({
-                relationTo: 'posts';
-                value: number | Post;
+                relationTo: 'career-pages';
+                value: number | CareerPage;
               } | null);
           url?: string | null;
           label: string;
@@ -739,6 +646,99 @@ export interface CareerStickySlider {
   id?: string | null;
   blockName?: string | null;
   blockType: 'career-sticky-slider';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "posts".
+ */
+export interface Post {
+  id: number;
+  title: string;
+  heroImage?: (number | null) | Media;
+  content: {
+    root: {
+      type: string;
+      children: {
+        type: string;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  };
+  relatedPosts?: (number | Post)[] | null;
+  categories?: (number | Category)[] | null;
+  meta?: {
+    title?: string | null;
+    /**
+     * Maximum upload file size: 12MB. Recommended file size for images is <500KB.
+     */
+    image?: (number | null) | Media;
+    description?: string | null;
+  };
+  publishedAt?: string | null;
+  authors?: (number | User)[] | null;
+  populatedAuthors?:
+    | {
+        id?: string | null;
+        name?: string | null;
+      }[]
+    | null;
+  slug?: string | null;
+  slugLock?: boolean | null;
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "categories".
+ */
+export interface Category {
+  id: number;
+  title: string;
+  slug?: string | null;
+  slugLock?: boolean | null;
+  parent?: (number | null) | Category;
+  breadcrumbs?:
+    | {
+        doc?: (number | null) | Category;
+        url?: string | null;
+        label?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "users".
+ */
+export interface User {
+  id: number;
+  name?: string | null;
+  updatedAt: string;
+  createdAt: string;
+  email: string;
+  resetPasswordToken?: string | null;
+  resetPasswordExpiration?: string | null;
+  salt?: string | null;
+  hash?: string | null;
+  loginAttempts?: number | null;
+  lockUntil?: string | null;
+  sessions?:
+    | {
+        id: string;
+        createdAt?: string | null;
+        expiresAt: string;
+      }[]
+    | null;
+  password?: string | null;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -1930,8 +1930,8 @@ export interface Header {
                 value: number | Page;
               } | null)
             | ({
-                relationTo: 'posts';
-                value: number | Post;
+                relationTo: 'career-pages';
+                value: number | CareerPage;
               } | null);
           url?: string | null;
           label: string;
@@ -1947,8 +1947,8 @@ export interface Header {
                       value: number | Page;
                     } | null)
                   | ({
-                      relationTo: 'posts';
-                      value: number | Post;
+                      relationTo: 'career-pages';
+                      value: number | CareerPage;
                     } | null);
                 url?: string | null;
                 label: string;
@@ -1971,8 +1971,8 @@ export interface Header {
                 value: number | Page;
               } | null)
             | ({
-                relationTo: 'posts';
-                value: number | Post;
+                relationTo: 'career-pages';
+                value: number | CareerPage;
               } | null);
           url?: string | null;
           label: string;
@@ -2002,8 +2002,8 @@ export interface Footer {
                 value: number | Page;
               } | null)
             | ({
-                relationTo: 'posts';
-                value: number | Post;
+                relationTo: 'career-pages';
+                value: number | CareerPage;
               } | null);
           url?: string | null;
           label: string;
@@ -2023,8 +2023,8 @@ export interface Footer {
                 value: number | Page;
               } | null)
             | ({
-                relationTo: 'posts';
-                value: number | Post;
+                relationTo: 'career-pages';
+                value: number | CareerPage;
               } | null);
           url?: string | null;
           label: string;
@@ -2042,8 +2042,8 @@ export interface Footer {
             value: number | Page;
           } | null)
         | ({
-            relationTo: 'posts';
-            value: number | Post;
+            relationTo: 'career-pages';
+            value: number | CareerPage;
           } | null);
       url?: string | null;
       label: string;
@@ -2059,8 +2059,8 @@ export interface Footer {
             value: number | Page;
           } | null)
         | ({
-            relationTo: 'posts';
-            value: number | Post;
+            relationTo: 'career-pages';
+            value: number | CareerPage;
           } | null);
       url?: string | null;
       label: string;
