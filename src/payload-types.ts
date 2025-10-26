@@ -150,7 +150,18 @@ export interface UserAuthOperations {
 export interface Page {
   id: number;
   title: string;
-  Blocks: (MainBlock | GridBlock | CultureBlock | ContentImageBlock | Nolimitslock | FormBlock | HeroAboutUsBlock)[];
+  Blocks: (
+    | MainBlock
+    | GridBlock
+    | CultureBlock
+    | ContentImageBlock
+    | Nolimitslock
+    | FormBlock
+    | HeroAboutUsBlock
+    | AboutQuoteBlock
+    | AboutFeatureBlock
+    | AboutTracksBlock
+  )[];
   meta?: {
     title?: string | null;
     /**
@@ -678,6 +689,81 @@ export interface HeroAboutUsBlock {
   id?: string | null;
   blockName?: string | null;
   blockType: 'hero-about-us-block';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "AboutQuoteBlock".
+ */
+export interface AboutQuoteBlock {
+  sectionTitle?: string | null;
+  image: number | Media;
+  quote: string;
+  name?: string | null;
+  position?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'about-quote-block';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "AboutFeatureBlock".
+ */
+export interface AboutFeatureBlock {
+  animation: 'cross' | 'square' | 'petal' | 'capsules' | 'circles';
+  title?: string | null;
+  description?: string | null;
+  points?:
+    | {
+        text: string;
+        id?: string | null;
+      }[]
+    | null;
+  highlights?:
+    | {
+        text: string;
+        id?: string | null;
+      }[]
+    | null;
+  person?: {
+    /**
+     * Image size: 80x80
+     */
+    avatar?: (number | null) | Media;
+    name?: string | null;
+    position?: string | null;
+  };
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'about-feature-block';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "AboutTracksBlock".
+ */
+export interface AboutTracksBlock {
+  title?: string | null;
+  tracks?:
+    | {
+        title: string;
+        keyTasks?:
+          | {
+              text: string;
+              id?: string | null;
+            }[]
+          | null;
+        techStacks?:
+          | {
+              title: string;
+              value: string;
+              id?: string | null;
+            }[]
+          | null;
+        id?: string | null;
+      }[]
+    | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'about-tracks-block';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -1221,6 +1307,9 @@ export interface PagesSelect<T extends boolean = true> {
         'nolimits-block'?: T | NolimitslockSelect<T>;
         'form-block'?: T | FormBlockSelect<T>;
         'hero-about-us-block'?: T | HeroAboutUsBlockSelect<T>;
+        'about-quote-block'?: T | AboutQuoteBlockSelect<T>;
+        'about-feature-block'?: T | AboutFeatureBlockSelect<T>;
+        'about-tracks-block'?: T | AboutTracksBlockSelect<T>;
       };
   meta?:
     | T
@@ -1377,6 +1466,77 @@ export interface HeroAboutUsBlockSelect<T extends boolean = true> {
       };
   text?: T;
   image?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "AboutQuoteBlock_select".
+ */
+export interface AboutQuoteBlockSelect<T extends boolean = true> {
+  sectionTitle?: T;
+  image?: T;
+  quote?: T;
+  name?: T;
+  position?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "AboutFeatureBlock_select".
+ */
+export interface AboutFeatureBlockSelect<T extends boolean = true> {
+  animation?: T;
+  title?: T;
+  description?: T;
+  points?:
+    | T
+    | {
+        text?: T;
+        id?: T;
+      };
+  highlights?:
+    | T
+    | {
+        text?: T;
+        id?: T;
+      };
+  person?:
+    | T
+    | {
+        avatar?: T;
+        name?: T;
+        position?: T;
+      };
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "AboutTracksBlock_select".
+ */
+export interface AboutTracksBlockSelect<T extends boolean = true> {
+  title?: T;
+  tracks?:
+    | T
+    | {
+        title?: T;
+        keyTasks?:
+          | T
+          | {
+              text?: T;
+              id?: T;
+            };
+        techStacks?:
+          | T
+          | {
+              title?: T;
+              value?: T;
+              id?: T;
+            };
+        id?: T;
+      };
   id?: T;
   blockName?: T;
 }

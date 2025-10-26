@@ -19,6 +19,9 @@ import { ContentImageBlock } from '../../blocks/ContentImageBlock/config'
 import { Nolimitslock } from '../../blocks/NolimitsBlock/config'
 import { FormBlock } from '../../blocks/FormBlock/config'
 import { HeroAboutUsBlock } from '../../blocks/HeroAboutUsBlock/config'
+import { AboutQuoteBlock } from '../../blocks/AboutQuoteBlock/config'
+import { AboutFeatureBlock } from '../../blocks/AboutFeatureBlock/config'
+import { AboutTracksBlock } from '../../blocks/AboutTracksBlock/config'
 
 import {
   MetaDescriptionField,
@@ -90,6 +93,9 @@ export const Pages: CollectionConfig<'pages'> = {
                 Nolimitslock,
                 FormBlock,
                 HeroAboutUsBlock,
+                AboutQuoteBlock,
+                AboutFeatureBlock,
+                AboutTracksBlock,
               ],
               required: true,
               admin: {
