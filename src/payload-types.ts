@@ -157,7 +157,7 @@ export interface Page {
     | ContentImageBlock
     | Nolimitslock
     | FormBlock
-    | HeroAboutUsBlock
+    | AboutMainBlock
     | AboutQuoteBlock
     | AboutFeatureBlock
     | AboutTracksBlock
@@ -661,9 +661,9 @@ export interface CareerStickySlider {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "HeroAboutUsBlock".
+ * via the `definition` "AboutMainBlock".
  */
-export interface HeroAboutUsBlock {
+export interface AboutMainBlock {
   title?: string | null;
   marquee?:
     | {
@@ -689,7 +689,7 @@ export interface HeroAboutUsBlock {
   image: number | Media;
   id?: string | null;
   blockName?: string | null;
-  blockType: 'hero-about-us-block';
+  blockType: 'about-main-block';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -1307,7 +1307,7 @@ export interface PagesSelect<T extends boolean = true> {
         'content-image-block'?: T | ContentImageBlockSelect<T>;
         'nolimits-block'?: T | NolimitslockSelect<T>;
         'form-block'?: T | FormBlockSelect<T>;
-        'hero-about-us-block'?: T | HeroAboutUsBlockSelect<T>;
+        'about-main-block'?: T | AboutMainBlockSelect<T>;
         'about-quote-block'?: T | AboutQuoteBlockSelect<T>;
         'about-feature-block'?: T | AboutFeatureBlockSelect<T>;
         'about-tracks-block'?: T | AboutTracksBlockSelect<T>;
@@ -1456,9 +1456,9 @@ export interface FormBlockSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "HeroAboutUsBlock_select".
+ * via the `definition` "AboutMainBlock_select".
  */
-export interface HeroAboutUsBlockSelect<T extends boolean = true> {
+export interface AboutMainBlockSelect<T extends boolean = true> {
   title?: T;
   marquee?:
     | T

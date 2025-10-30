@@ -1,8 +1,8 @@
 import type { Block } from 'payload'
 
-export const HeroAboutUsBlock: Block = {
-  slug: 'hero-about-us-block',
-  interfaceName: 'HeroAboutUsBlock',
+export const AboutMainBlock: Block = {
+  slug: 'about-main-block',
+  interfaceName: 'AboutMainBlock',
   fields: [
     {
       name: 'title',

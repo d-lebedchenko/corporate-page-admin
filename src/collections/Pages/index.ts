@@ -18,7 +18,7 @@ import { CultureBlock } from '../../blocks/CultureBlock/config'
 import { ContentImageBlock } from '../../blocks/ContentImageBlock/config'
 import { Nolimitslock } from '../../blocks/NolimitsBlock/config'
 import { FormBlock } from '../../blocks/FormBlock/config'
-import { HeroAboutUsBlock } from '../../blocks/HeroAboutUsBlock/config'
+import { AboutMainBlock } from '../../blocks/AboutMainBlock/config'
 import { AboutQuoteBlock } from '../../blocks/AboutQuoteBlock/config'
 import { AboutFeatureBlock } from '../../blocks/AboutFeatureBlock/config'
 import { AboutTracksBlock } from '../../blocks/AboutTracksBlock/config'
@@ -93,7 +93,7 @@ export const Pages: CollectionConfig<'pages'> = {
                 ContentImageBlock,
                 Nolimitslock,
                 FormBlock,
-                HeroAboutUsBlock,
+                AboutMainBlock,
                 AboutQuoteBlock,
                 AboutFeatureBlock,
                 AboutTracksBlock,
