@@ -161,6 +161,7 @@ export interface Page {
     | AboutQuoteBlock
     | AboutFeatureBlock
     | AboutTracksBlock
+    | BreadcrumbsBlock
   )[];
   meta?: {
     title?: string | null;
@@ -1310,6 +1311,7 @@ export interface PagesSelect<T extends boolean = true> {
         'about-quote-block'?: T | AboutQuoteBlockSelect<T>;
         'about-feature-block'?: T | AboutFeatureBlockSelect<T>;
         'about-tracks-block'?: T | AboutTracksBlockSelect<T>;
+        breadcrumbs?: T | BreadcrumbsBlockSelect<T>;
       };
   meta?:
     | T
@@ -1542,6 +1544,28 @@ export interface AboutTracksBlockSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "BreadcrumbsBlock_select".
+ */
+export interface BreadcrumbsBlockSelect<T extends boolean = true> {
+  list?:
+    | T
+    | {
+        link?:
+          | T
+          | {
+              type?: T;
+              newTab?: T;
+              reference?: T;
+              url?: T;
+              label?: T;
+            };
+        id?: T;
+      };
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "career-pages_select".
  */
 export interface CareerPagesSelect<T extends boolean = true> {
@@ -1598,28 +1622,6 @@ export interface MatricesGridBlockSelect<T extends boolean = true> {
                     id?: T;
                   };
               id?: T;
-            };
-        id?: T;
-      };
-  id?: T;
-  blockName?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "BreadcrumbsBlock_select".
- */
-export interface BreadcrumbsBlockSelect<T extends boolean = true> {
-  list?:
-    | T
-    | {
-        link?:
-          | T
-          | {
-              type?: T;
-              newTab?: T;
-              reference?: T;
-              url?: T;
-              label?: T;
             };
         id?: T;
       };

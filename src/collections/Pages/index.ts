@@ -22,6 +22,7 @@ import { HeroAboutUsBlock } from '../../blocks/HeroAboutUsBlock/config'
 import { AboutQuoteBlock } from '../../blocks/AboutQuoteBlock/config'
 import { AboutFeatureBlock } from '../../blocks/AboutFeatureBlock/config'
 import { AboutTracksBlock } from '../../blocks/AboutTracksBlock/config'
+import { BreadcrumbsBlock } from '@/blocks/Breadcrumbs/config'
 
 import {
   MetaDescriptionField,
@@ -96,6 +97,7 @@ export const Pages: CollectionConfig<'pages'> = {
                 AboutQuoteBlock,
                 AboutFeatureBlock,
                 AboutTracksBlock,
+                BreadcrumbsBlock,
               ],
               required: true,
               admin: {
