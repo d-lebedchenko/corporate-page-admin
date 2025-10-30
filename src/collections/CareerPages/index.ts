@@ -19,6 +19,8 @@ import { CareerMainBlock } from '@/blocks/CareerMain/config'
 import { CareerStatsBlock } from '@/blocks/CareerStats/config'
 import { CareerGridBlock } from '@/blocks/CareerGrid/config'
 import { CareerStickySlider } from '@/blocks/CareerStickySlider/config'
+import { GrowthMainBlock } from '@/blocks/GrowthMainBlock/config'
+import { GrowthStoriesBlock } from '@/blocks/GrowthStoriesBlock/config'
 
 import {
   MetaDescriptionField,
@@ -90,6 +92,8 @@ export const CareerPages: CollectionConfig<'pages'> = {
                 CareerStatsBlock,
                 CareerGridBlock,
                 CareerStickySlider,
+                GrowthMainBlock,
+                GrowthStoriesBlock,
               ],
               required: true,
               admin: {

@@ -305,6 +305,8 @@ export interface CareerPage {
     | CareerStatsBlock
     | CareerGridBlock
     | CareerStickySlider
+    | GrowthMainBlock
+    | GrowthStoriesBlock
   )[];
   meta?: {
     title?: string | null;
@@ -658,6 +660,38 @@ export interface CareerStickySlider {
   id?: string | null;
   blockName?: string | null;
   blockType: 'career-sticky-slider';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "GrowthMainBlock".
+ */
+export interface GrowthMainBlock {
+  title?: string | null;
+  description?: string | null;
+  image: number | Media;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'growth-main-block';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "GrowthStoriesBlock".
+ */
+export interface GrowthStoriesBlock {
+  stories?:
+    | {
+        title?: string | null;
+        image: number | Media;
+        name?: string | null;
+        position?: string | null;
+        highlightedText?: string | null;
+        text?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'growth-stories-block';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -1586,6 +1620,8 @@ export interface CareerPagesSelect<T extends boolean = true> {
         'career-stats'?: T | CareerStatsBlockSelect<T>;
         'career-grid'?: T | CareerGridBlockSelect<T>;
         'career-sticky-slider'?: T | CareerStickySliderSelect<T>;
+        'growth-main-block'?: T | GrowthMainBlockSelect<T>;
+        'growth-stories-block'?: T | GrowthStoriesBlockSelect<T>;
       };
   meta?:
     | T
@@ -1698,6 +1734,36 @@ export interface CareerStickySliderSelect<T extends boolean = true> {
     | T
     | {
         image?: T;
+        id?: T;
+      };
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "GrowthMainBlock_select".
+ */
+export interface GrowthMainBlockSelect<T extends boolean = true> {
+  title?: T;
+  description?: T;
+  image?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "GrowthStoriesBlock_select".
+ */
+export interface GrowthStoriesBlockSelect<T extends boolean = true> {
+  stories?:
+    | T
+    | {
+        title?: T;
+        image?: T;
+        name?: T;
+        position?: T;
+        highlightedText?: T;
+        text?: T;
         id?: T;
       };
   id?: T;
