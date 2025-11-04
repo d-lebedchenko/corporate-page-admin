@@ -10,7 +10,7 @@ import {
   OrderedListFeature,
   UnorderedListFeature,
   HorizontalRuleFeature,
-  UploadFeature,
+  // UploadFeature,
   FixedToolbarFeature,
   InlineToolbarFeature,
   lexicalEditor,

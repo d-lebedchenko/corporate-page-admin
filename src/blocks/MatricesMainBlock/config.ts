@@ -1,5 +1,4 @@
 import type { Block } from 'payload'
-import { link } from '@/fields/link'
 
 export const MatricesMainBlock: Block = {
   slug: 'matrices-main-block',
