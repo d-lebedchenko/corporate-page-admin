@@ -21,14 +21,7 @@ import { CareerGridBlock } from '@/blocks/CareerGrid/config'
 import { CareerStickySlider } from '@/blocks/CareerStickySlider/config'
 import { GrowthMainBlock } from '@/blocks/GrowthMainBlock/config'
 import { GrowthStoriesBlock } from '@/blocks/GrowthStoriesBlock/config'
-
-import {
-  MetaDescriptionField,
-  MetaImageField,
-  MetaTitleField,
-  OverviewField,
-  PreviewField,
-} from '@payloadcms/plugin-seo/fields'
+import { seoMetaTab } from '@/fields/seoMetaTab'
 
 export const CareerPages: CollectionConfig<'pages'> = {
   slug: 'career-pages',
@@ -103,30 +96,7 @@ export const CareerPages: CollectionConfig<'pages'> = {
           ],
           label: 'Content',
         },
-        {
-          name: 'meta',
-          label: 'SEO',
-          fields: [
-            OverviewField({
-              titlePath: 'meta.title',
-              descriptionPath: 'meta.description',
-              imagePath: 'meta.image',
-            }),
-            MetaTitleField({
-              hasGenerateFn: true,
-            }),
-            MetaImageField({
-              relationTo: 'media',
-            }),
-
-            MetaDescriptionField({}),
-            PreviewField({
-              hasGenerateFn: true,
-              titlePath: 'meta.title',
-              descriptionPath: 'meta.description',
-            }),
-          ],
-        },
+        seoMetaTab,
       ],
     },
     {

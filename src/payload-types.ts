@@ -151,14 +151,7 @@ export interface Page {
     | AboutTracksBlock
     | BreadcrumbsBlock
   )[];
-  meta?: {
-    title?: string | null;
-    /**
-     * Maximum upload file size: 12MB. Recommended file size for images is <500KB.
-     */
-    image?: (number | null) | Media;
-    description?: string | null;
-  };
+  meta?: SeoMeta;
   publishedAt?: string | null;
   slug: string;
   slugLock?: boolean | null;
@@ -296,14 +289,7 @@ export interface CareerPage {
     | GrowthMainBlock
     | GrowthStoriesBlock
   )[];
-  meta?: {
-    title?: string | null;
-    /**
-     * Maximum upload file size: 12MB. Recommended file size for images is <500KB.
-     */
-    image?: (number | null) | Media;
-    description?: string | null;
-  };
+  meta?: SeoMeta;
   publishedAt?: string | null;
   /**
    * Введіть повний шлях сторінки, включаючи слеші, але без початкового "/"
@@ -683,6 +669,18 @@ export interface GrowthStoriesBlock {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "SeoMeta".
+ */
+export interface SeoMeta {
+  title?: string | null;
+  /**
+   * Maximum upload file size: 12MB. Recommended file size for images is <500KB.
+   */
+  image?: (number | null) | Media;
+  description?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "AboutMainBlock".
  */
 export interface AboutMainBlock {
@@ -995,13 +993,7 @@ export interface PagesSelect<T extends boolean = true> {
         'about-tracks-block'?: T | AboutTracksBlockSelect<T>;
         breadcrumbs?: T | BreadcrumbsBlockSelect<T>;
       };
-  meta?:
-    | T
-    | {
-        title?: T;
-        image?: T;
-        description?: T;
-      };
+  meta?: T | SeoMetaSelect<T>;
   publishedAt?: T;
   slug?: T;
   slugLock?: T;
@@ -1248,6 +1240,15 @@ export interface BreadcrumbsBlockSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "SeoMeta_select".
+ */
+export interface SeoMetaSelect<T extends boolean = true> {
+  title?: T;
+  image?: T;
+  description?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "career-pages_select".
  */
 export interface CareerPagesSelect<T extends boolean = true> {
@@ -1271,13 +1272,7 @@ export interface CareerPagesSelect<T extends boolean = true> {
         'growth-main-block'?: T | GrowthMainBlockSelect<T>;
         'growth-stories-block'?: T | GrowthStoriesBlockSelect<T>;
       };
-  meta?:
-    | T
-    | {
-        title?: T;
-        image?: T;
-        description?: T;
-      };
+  meta?: T | SeoMetaSelect<T>;
   publishedAt?: T;
   slug?: T;
   updatedAt?: T;
