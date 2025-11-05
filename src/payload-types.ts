@@ -69,6 +69,8 @@ export interface Config {
   collections: {
     pages: Page;
     'career-pages': CareerPage;
+    'blog-categories': BlogCategory;
+    'blog-posts': BlogPost;
     media: Media;
     users: User;
     'payload-jobs': PayloadJob;
@@ -80,6 +82,8 @@ export interface Config {
   collectionsSelect: {
     pages: PagesSelect<false> | PagesSelect<true>;
     'career-pages': CareerPagesSelect<false> | CareerPagesSelect<true>;
+    'blog-categories': BlogCategoriesSelect<false> | BlogCategoriesSelect<true>;
+    'blog-posts': BlogPostsSelect<false> | BlogPostsSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
     users: UsersSelect<false> | UsersSelect<true>;
     'payload-jobs': PayloadJobsSelect<false> | PayloadJobsSelect<true>;
@@ -93,10 +97,12 @@ export interface Config {
   globals: {
     header: Header;
     footer: Footer;
+    'blog-main-page': BlogMainPage;
   };
   globalsSelect: {
     header: HeaderSelect<false> | HeaderSelect<true>;
     footer: FooterSelect<false> | FooterSelect<true>;
+    'blog-main-page': BlogMainPageSelect<false> | BlogMainPageSelect<true>;
   };
   locale: 'uk' | 'en';
   user: User & {
@@ -788,6 +794,88 @@ export interface AboutTracksBlock {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "blog-categories".
+ */
+export interface BlogCategory {
+  id: number;
+  /**
+   * Name of the page shown in the admin UI.
+   */
+  pageName: string;
+  label: string;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "blog-posts".
+ */
+export interface BlogPost {
+  id: number;
+  /**
+   * Name of the page shown in the admin UI.
+   */
+  pageName: string;
+  publishedAt?: string | null;
+  slug: string;
+  slugLock?: boolean | null;
+  title: string;
+  description: string;
+  image: number | Media;
+  categories?: (number | BlogCategory)[] | null;
+  Blocks: (PostContentBlock | RelatedPostsBlock)[];
+  meta?: SeoMeta;
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "PostContentBlock".
+ */
+export interface PostContentBlock {
+  sections: {
+    /**
+     * The title that appears in both the content and the table of contents.
+     */
+    title?: string | null;
+    text: {
+      root: {
+        type: string;
+        children: {
+          type: string;
+          version: number;
+          [k: string]: unknown;
+        }[];
+        direction: ('ltr' | 'rtl') | null;
+        format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+        indent: number;
+        version: number;
+      };
+      [k: string]: unknown;
+    };
+    id?: string | null;
+  }[];
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'post-content-block';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "RelatedPostsBlock".
+ */
+export interface RelatedPostsBlock {
+  /**
+   * Optional. Leave empty to use the default title.
+   */
+  title?: string | null;
+  posts: (number | BlogPost)[];
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'related-posts-block';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "users".
  */
 export interface User {
@@ -917,6 +1005,14 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'career-pages';
         value: number | CareerPage;
+      } | null)
+    | ({
+        relationTo: 'blog-categories';
+        value: number | BlogCategory;
+      } | null)
+    | ({
+        relationTo: 'blog-posts';
+        value: number | BlogPost;
       } | null)
     | ({
         relationTo: 'media';
@@ -1414,6 +1510,65 @@ export interface GrowthStoriesBlockSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "blog-categories_select".
+ */
+export interface BlogCategoriesSelect<T extends boolean = true> {
+  pageName?: T;
+  label?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "blog-posts_select".
+ */
+export interface BlogPostsSelect<T extends boolean = true> {
+  pageName?: T;
+  publishedAt?: T;
+  slug?: T;
+  slugLock?: T;
+  title?: T;
+  description?: T;
+  image?: T;
+  categories?: T;
+  Blocks?:
+    | T
+    | {
+        'post-content-block'?: T | PostContentBlockSelect<T>;
+        'related-posts-block'?: T | RelatedPostsBlockSelect<T>;
+      };
+  meta?: T | SeoMetaSelect<T>;
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "PostContentBlock_select".
+ */
+export interface PostContentBlockSelect<T extends boolean = true> {
+  sections?:
+    | T
+    | {
+        title?: T;
+        text?: T;
+        id?: T;
+      };
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "RelatedPostsBlock_select".
+ */
+export interface RelatedPostsBlockSelect<T extends boolean = true> {
+  title?: T;
+  posts?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "media_select".
  */
 export interface MediaSelect<T extends boolean = true> {
@@ -1750,6 +1905,19 @@ export interface Footer {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "blog-main-page".
+ */
+export interface BlogMainPage {
+  id: number;
+  title?: string | null;
+  subtitle?: string | null;
+  image?: (number | null) | Media;
+  meta?: SeoMeta;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "header_select".
  */
 export interface HeaderSelect<T extends boolean = true> {
@@ -1870,6 +2038,19 @@ export interface FooterSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "blog-main-page_select".
+ */
+export interface BlogMainPageSelect<T extends boolean = true> {
+  title?: T;
+  subtitle?: T;
+  image?: T;
+  meta?: T | SeoMetaSelect<T>;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "TaskSchedulePublish".
  */
 export interface TaskSchedulePublish {
@@ -1884,6 +2065,10 @@ export interface TaskSchedulePublish {
       | ({
           relationTo: 'career-pages';
           value: number | CareerPage;
+        } | null)
+      | ({
+          relationTo: 'blog-posts';
+          value: number | BlogPost;
         } | null);
     global?: string | null;
     user?: (number | null) | User;

@@ -8,9 +8,12 @@ import { fileURLToPath } from 'url'
 import { Media } from './collections/Media'
 import { Pages } from './collections/Pages'
 import { CareerPages } from './collections/CareerPages'
+import { BlogCategories } from '@/collections/BlogCategories'
+import { BlogPosts } from '@/collections/BlogPosts'
 import { Users } from './collections/Users'
 import { Footer } from '@/globals/Footer/config'
 import { Header } from '@/globals/Header/config'
+import { BlogMainPage } from '@/globals/BlogMainPage'
 import { plugins } from './plugins'
 import { defaultLexical } from '@/fields/lexicalCustom'
 import { getServerSideURL } from './utilities/getURL'
@@ -69,9 +72,9 @@ export default buildConfig({
 
     fallback: true,
   },
-  collections: [Pages, CareerPages, Media, Users],
+  collections: [Pages, CareerPages, BlogCategories, BlogPosts, Media, Users],
   cors: [getServerSideURL()].filter(Boolean),
-  globals: [Header, Footer],
+  globals: [Header, Footer, BlogMainPage],
   plugins: [
     ...plugins,
   ],
