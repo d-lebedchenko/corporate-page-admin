@@ -1,10 +1,8 @@
 import type { FieldHook } from 'payload'
+import { slugify } from 'transliteration'
 
-export const formatSlug = (val: string): string | undefined =>
-  val
-    ?.replace(/ /g, '-')
-    .replace(/[^\w-]+/g, '')
-    .toLowerCase()
+export const formatSlug = (val: string): string =>
+  slugify(val)
 
 export const formatSlugHook =
   (fallback: string): FieldHook =>

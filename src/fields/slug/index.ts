@@ -35,6 +35,11 @@ export const slugField: Slug = (fieldToUse = 'title', overrides = {}) => {
     hooks: {
       // Kept this in for hook or API based updates
       beforeValidate: [formatSlugHook(fieldToUse)],
+      beforeDuplicate: [
+        ({ value }) => {
+          return value ? `${value}-copy` : undefined
+        },
+      ],
     },
     admin: {
       position: 'sidebar',
