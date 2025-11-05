@@ -62,7 +62,6 @@ export const MatricesGridBlock: Block = {
                   name: 'textR',
                   type: 'richText',
                   label: 'Текст (Права Колонка)',
-                  required: true,
                   localized: true,
                 },
               ],

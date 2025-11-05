@@ -490,7 +490,7 @@ export interface MatricesGridBlock {
                       };
                       [k: string]: unknown;
                     };
-                    textR: {
+                    textR?: {
                       root: {
                         type: string;
                         children: {
@@ -504,7 +504,7 @@ export interface MatricesGridBlock {
                         version: number;
                       };
                       [k: string]: unknown;
-                    };
+                    } | null;
                     id?: string | null;
                   }[]
                 | null;
