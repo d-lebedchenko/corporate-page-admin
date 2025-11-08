@@ -854,6 +854,7 @@ export interface PostContentBlock {
       };
       [k: string]: unknown;
     };
+    biggerMarginBottom?: boolean | null;
     id?: string | null;
   }[];
   id?: string | null;
@@ -1552,6 +1553,7 @@ export interface PostContentBlockSelect<T extends boolean = true> {
     | {
         title?: T;
         text?: T;
+        biggerMarginBottom?: T;
         id?: T;
       };
   id?: T;
