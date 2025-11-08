@@ -23,6 +23,10 @@ export const PostContentBlock: Block = {
           localized: true,
           required: true,
         },
+        {
+          name: 'biggerMarginBottom',
+          type: 'checkbox',
+        },
       ],
     },
   ],
