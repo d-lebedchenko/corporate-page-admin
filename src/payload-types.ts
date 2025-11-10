@@ -397,6 +397,7 @@ export interface CultureBlock {
  */
 export interface ContentImageBlock {
   title: string;
+  isTitleBig?: boolean | null;
   subtitle?: string | null;
   text: {
     root: {
@@ -593,6 +594,7 @@ export interface CareerStatsBlock {
     [k: string]: unknown;
   };
   image: number | Media;
+  imageMobile: number | Media;
   growTitle: string;
   growSubtitle: string;
   expertsTitle: string;
@@ -632,6 +634,12 @@ export interface CareerStickySlider {
   subTitle: string;
   icon: number | Media;
   slides?:
+    | {
+        image: number | Media;
+        id?: string | null;
+      }[]
+    | null;
+  slidesMobile?:
     | {
         image: number | Media;
         id?: string | null;
@@ -1184,6 +1192,7 @@ export interface CultureBlockSelect<T extends boolean = true> {
  */
 export interface ContentImageBlockSelect<T extends boolean = true> {
   title?: T;
+  isTitleBig?: T;
   subtitle?: T;
   text?: T;
   button?:
@@ -1434,6 +1443,7 @@ export interface CareerStatsBlockSelect<T extends boolean = true> {
   title?: T;
   text?: T;
   image?: T;
+  imageMobile?: T;
   growTitle?: T;
   growSubtitle?: T;
   expertsTitle?: T;
@@ -1471,6 +1481,12 @@ export interface CareerStickySliderSelect<T extends boolean = true> {
   subTitle?: T;
   icon?: T;
   slides?:
+    | T
+    | {
+        image?: T;
+        id?: T;
+      };
+  slidesMobile?:
     | T
     | {
         image?: T;

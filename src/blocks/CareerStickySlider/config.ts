@@ -46,5 +46,22 @@ export const CareerStickySlider: Block = {
         },
       ],
     },
+    
+    {
+      name: 'slidesMobile',
+      type: 'array',
+      label: 'Slides Mobile ',
+      localized: true,
+      minRows: 1,
+      fields: [
+        {
+          name: 'image',
+          type: 'upload',
+          relationTo: 'media',
+          label: 'Slide Image',
+          required: true,
+        },
+      ],
+    },
   ],
 }

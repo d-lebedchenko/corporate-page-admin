@@ -13,6 +13,12 @@ export const ContentImageBlock: Block = {
       required: true,
     },
     {
+      name: 'isTitleBig',
+      type: 'checkbox',
+      label: 'Make title big',
+      defaultValue: false,
+    },
+    {
       name: 'subtitle',
       type: 'text',
       label: 'subtitle',

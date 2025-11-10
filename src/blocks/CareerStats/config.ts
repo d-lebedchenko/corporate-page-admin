@@ -30,6 +30,13 @@ export const CareerStatsBlock: Block = {
       required: true,
     },
     {
+      name: 'imageMobile',
+      type: 'upload',
+      relationTo: 'media',
+      label: 'Image mobile',
+      required: true,
+    },
+    {
       name: 'growTitle',
       type: 'text',
       label: 'Grow Title',
