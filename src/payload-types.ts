@@ -294,6 +294,11 @@ export interface CareerPage {
     | CareerStickySlider
     | GrowthMainBlock
     | GrowthStoriesBlock
+    | FrameworkMainBlock
+    | FrameworkWhyBlock
+    | FrameworkContentBlock
+    | FrameworkTracksBlock
+    | FrameworkNavBlock
   )[];
   meta?: SeoMeta;
   publishedAt?: string | null;
@@ -470,6 +475,10 @@ export interface MatricesGridBlock {
   categories?:
     | {
         title: string;
+        /**
+         * Example: /career/matrices?matricesCat=${queryValue}
+         */
+        queryValue: string;
         subcategories?:
           | {
               title: string;
@@ -680,6 +689,108 @@ export interface GrowthStoriesBlock {
   id?: string | null;
   blockName?: string | null;
   blockType: 'growth-stories-block';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "FrameworkMainBlock".
+ */
+export interface FrameworkMainBlock {
+  title?: string | null;
+  description?: string | null;
+  image: number | Media;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'framework-main-block';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "FrameworkWhyBlock".
+ */
+export interface FrameworkWhyBlock {
+  title?: string | null;
+  items?:
+    | {
+        text: string;
+        id?: string | null;
+      }[]
+    | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'framework-why-block';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "FrameworkContentBlock".
+ */
+export interface FrameworkContentBlock {
+  title?: string | null;
+  description?: string | null;
+  button: {
+    type?: ('reference' | 'custom') | null;
+    newTab?: boolean | null;
+    reference?:
+      | ({
+          relationTo: 'pages';
+          value: number | Page;
+        } | null)
+      | ({
+          relationTo: 'career-pages';
+          value: number | CareerPage;
+        } | null);
+    url?: string | null;
+    label: string;
+  };
+  animation: 'circles';
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'framework-content-block';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "FrameworkTracksBlock".
+ */
+export interface FrameworkTracksBlock {
+  title?: string | null;
+  items?:
+    | {
+        title: string;
+        description: string;
+        id?: string | null;
+      }[]
+    | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'framework-tracks-block';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "FrameworkNavBlock".
+ */
+export interface FrameworkNavBlock {
+  title?: string | null;
+  items?:
+    | {
+        link: {
+          type?: ('reference' | 'custom') | null;
+          newTab?: boolean | null;
+          reference?:
+            | ({
+                relationTo: 'pages';
+                value: number | Page;
+              } | null)
+            | ({
+                relationTo: 'career-pages';
+                value: number | CareerPage;
+              } | null);
+          url?: string | null;
+          label: string;
+        };
+        id?: string | null;
+      }[]
+    | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'framework-nav-block';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -1377,6 +1488,11 @@ export interface CareerPagesSelect<T extends boolean = true> {
         'career-sticky-slider'?: T | CareerStickySliderSelect<T>;
         'growth-main-block'?: T | GrowthMainBlockSelect<T>;
         'growth-stories-block'?: T | GrowthStoriesBlockSelect<T>;
+        'framework-main-block'?: T | FrameworkMainBlockSelect<T>;
+        'framework-why-block'?: T | FrameworkWhyBlockSelect<T>;
+        'framework-content-block'?: T | FrameworkContentBlockSelect<T>;
+        'framework-tracks-block'?: T | FrameworkTracksBlockSelect<T>;
+        'framework-nav-block'?: T | FrameworkNavBlockSelect<T>;
       };
   meta?: T | SeoMetaSelect<T>;
   publishedAt?: T;
@@ -1394,6 +1510,7 @@ export interface MatricesGridBlockSelect<T extends boolean = true> {
     | T
     | {
         title?: T;
+        queryValue?: T;
         subcategories?:
           | T
           | {
@@ -1520,6 +1637,91 @@ export interface GrowthStoriesBlockSelect<T extends boolean = true> {
         position?: T;
         highlightedText?: T;
         text?: T;
+        id?: T;
+      };
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "FrameworkMainBlock_select".
+ */
+export interface FrameworkMainBlockSelect<T extends boolean = true> {
+  title?: T;
+  description?: T;
+  image?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "FrameworkWhyBlock_select".
+ */
+export interface FrameworkWhyBlockSelect<T extends boolean = true> {
+  title?: T;
+  items?:
+    | T
+    | {
+        text?: T;
+        id?: T;
+      };
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "FrameworkContentBlock_select".
+ */
+export interface FrameworkContentBlockSelect<T extends boolean = true> {
+  title?: T;
+  description?: T;
+  button?:
+    | T
+    | {
+        type?: T;
+        newTab?: T;
+        reference?: T;
+        url?: T;
+        label?: T;
+      };
+  animation?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "FrameworkTracksBlock_select".
+ */
+export interface FrameworkTracksBlockSelect<T extends boolean = true> {
+  title?: T;
+  items?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+        id?: T;
+      };
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "FrameworkNavBlock_select".
+ */
+export interface FrameworkNavBlockSelect<T extends boolean = true> {
+  title?: T;
+  items?:
+    | T
+    | {
+        link?:
+          | T
+          | {
+              type?: T;
+              newTab?: T;
+              reference?: T;
+              url?: T;
+              label?: T;
+            };
         id?: T;
       };
   id?: T;

@@ -24,6 +24,14 @@ export const MatricesGridBlock: Block = {
           localized: true,
         },
         {
+          name: 'queryValue',
+          type: 'text',
+          required: true,
+          admin: {
+            description: 'Example: /career/matrices?matricesCat=${queryValue}',
+          },
+        },
+        {
           name: 'subcategories',
           type: 'array',
           label: 'Підкатегорії',

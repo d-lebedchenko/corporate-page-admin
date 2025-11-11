@@ -21,6 +21,11 @@ import { CareerGridBlock } from '@/blocks/CareerGrid/config'
 import { CareerStickySlider } from '@/blocks/CareerStickySlider/config'
 import { GrowthMainBlock } from '@/blocks/GrowthMainBlock/config'
 import { GrowthStoriesBlock } from '@/blocks/GrowthStoriesBlock/config'
+import { FrameworkMainBlock } from '@/blocks/FrameworkMainBlock/config'
+import { FrameworkWhyBlock } from '@/blocks/FrameworkWhyBlock/config'
+import { FrameworkContentBlock } from '@/blocks/FrameworkContentBlock/config'
+import { FrameworkTracksBlock } from '@/blocks/FrameworkTracksBlock/config'
+import { FrameworkNavBlock } from '@/blocks/FrameworkNavBlock/config'
 import { seoMetaTab } from '@/fields/seoMetaTab'
 
 export const CareerPages: CollectionConfig<'pages'> = {
@@ -87,6 +92,11 @@ export const CareerPages: CollectionConfig<'pages'> = {
                 CareerStickySlider,
                 GrowthMainBlock,
                 GrowthStoriesBlock,
+                FrameworkMainBlock,
+                FrameworkWhyBlock,
+                FrameworkContentBlock,
+                FrameworkTracksBlock,
+                FrameworkNavBlock,
               ],
               required: true,
               admin: {
