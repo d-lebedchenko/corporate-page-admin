@@ -156,6 +156,7 @@ export interface Page {
     | AboutFeatureBlock
     | AboutTracksBlock
     | BreadcrumbsBlock
+    | PrivacyBlock
   )[];
   meta?: SeoMeta;
   publishedAt?: string | null;
@@ -913,6 +914,37 @@ export interface AboutTracksBlock {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "PrivacyBlock".
+ */
+export interface PrivacyBlock {
+  title: string;
+  lastUpdated: string;
+  sections: {
+    title: string;
+    titleContent?: string | null;
+    text: {
+      root: {
+        type: string;
+        children: {
+          type: string;
+          version: number;
+          [k: string]: unknown;
+        }[];
+        direction: ('ltr' | 'rtl') | null;
+        format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+        indent: number;
+        version: number;
+      };
+      [k: string]: unknown;
+    };
+    id?: string | null;
+  }[];
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'privacy-block';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "blog-categories".
  */
 export interface BlogCategory {
@@ -1208,6 +1240,7 @@ export interface PagesSelect<T extends boolean = true> {
         'about-feature-block'?: T | AboutFeatureBlockSelect<T>;
         'about-tracks-block'?: T | AboutTracksBlockSelect<T>;
         breadcrumbs?: T | BreadcrumbsBlockSelect<T>;
+        'privacy-block'?: T | PrivacyBlockSelect<T>;
       };
   meta?: T | SeoMetaSelect<T>;
   publishedAt?: T;
@@ -1450,6 +1483,24 @@ export interface BreadcrumbsBlockSelect<T extends boolean = true> {
               url?: T;
               label?: T;
             };
+        id?: T;
+      };
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "PrivacyBlock_select".
+ */
+export interface PrivacyBlockSelect<T extends boolean = true> {
+  title?: T;
+  lastUpdated?: T;
+  sections?:
+    | T
+    | {
+        title?: T;
+        titleContent?: T;
+        text?: T;
         id?: T;
       };
   id?: T;

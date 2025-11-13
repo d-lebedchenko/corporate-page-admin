@@ -18,6 +18,7 @@ import { AboutFeatureBlock } from '../../blocks/AboutFeatureBlock/config'
 import { AboutTracksBlock } from '../../blocks/AboutTracksBlock/config'
 import { BreadcrumbsBlock } from '@/blocks/Breadcrumbs/config'
 import { seoMetaTab } from '@/fields/seoMetaTab'
+import { PrivacyBlock } from '@/blocks/PrivacyBlock/config'
 
 export const Pages: CollectionConfig<'pages'> = {
   slug: 'pages',
@@ -85,6 +86,7 @@ export const Pages: CollectionConfig<'pages'> = {
                 AboutFeatureBlock,
                 AboutTracksBlock,
                 BreadcrumbsBlock,
+                PrivacyBlock,
               ],
               required: true,
               admin: {
