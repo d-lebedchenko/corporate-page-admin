@@ -83,9 +83,20 @@ export const VacancyPages: CollectionConfig = {
               localized: true,
             },
             {
-              name: 'content',
-              type: 'richText',
-              localized: true,
+              name: 'contentSections',
+              type: 'array',
+              fields: [
+                {
+                  name: 'content',
+                  type: 'richText',
+                  localized: true,
+                  required: true,
+                },
+                {
+                  name: 'biggerMarginBottom',
+                  type: 'checkbox',
+                },
+              ],
             },
           ],
         },

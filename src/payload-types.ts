@@ -1084,21 +1084,27 @@ export interface VacancyPage {
   locations?: (number | VacancyLocation)[] | null;
   employmentType: 'full_time' | 'part_time';
   applyLink: string;
-  content?: {
-    root: {
-      type: string;
-      children: {
-        type: string;
-        version: number;
-        [k: string]: unknown;
-      }[];
-      direction: ('ltr' | 'rtl') | null;
-      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
-      indent: number;
-      version: number;
-    };
-    [k: string]: unknown;
-  } | null;
+  contentSections?:
+    | {
+        content: {
+          root: {
+            type: string;
+            children: {
+              type: string;
+              version: number;
+              [k: string]: unknown;
+            }[];
+            direction: ('ltr' | 'rtl') | null;
+            format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+            indent: number;
+            version: number;
+          };
+          [k: string]: unknown;
+        };
+        biggerMarginBottom?: boolean | null;
+        id?: string | null;
+      }[]
+    | null;
   meta?: SeoMeta;
   updatedAt: string;
   createdAt: string;
@@ -1966,7 +1972,13 @@ export interface VacancyPagesSelect<T extends boolean = true> {
   locations?: T;
   employmentType?: T;
   applyLink?: T;
-  content?: T;
+  contentSections?:
+    | T
+    | {
+        content?: T;
+        biggerMarginBottom?: T;
+        id?: T;
+      };
   meta?: T | SeoMetaSelect<T>;
   updatedAt?: T;
   createdAt?: T;
