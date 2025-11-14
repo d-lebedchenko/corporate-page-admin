@@ -92,10 +92,6 @@ export const VacancyPages: CollectionConfig = {
                   localized: true,
                   required: true,
                 },
-                {
-                  name: 'biggerMarginBottom',
-                  type: 'checkbox',
-                },
               ],
             },
           ],
