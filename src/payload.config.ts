@@ -10,10 +10,14 @@ import { Pages } from './collections/Pages'
 import { CareerPages } from './collections/CareerPages'
 import { BlogCategories } from '@/collections/BlogCategories'
 import { BlogPosts } from '@/collections/BlogPosts'
+import { VacancyDepartments } from '@/collections/VacancyDepartments'
+import { VacancyLocations } from '@/collections/VacancyLocations'
+import { VacancyPages } from '@/collections/VacancyPages'
 import { Users } from './collections/Users'
 import { Footer } from '@/globals/Footer/config'
 import { Header } from '@/globals/Header/config'
 import { BlogMainPage } from '@/globals/BlogMainPage'
+import { VacanciesMain } from '@/globals/VacanciesMain'
 import { plugins } from './plugins'
 import { defaultLexical } from '@/fields/lexicalCustom'
 import { getServerSideURL } from './utilities/getURL'
@@ -72,9 +76,19 @@ export default buildConfig({
 
     fallback: true,
   },
-  collections: [Pages, CareerPages, BlogCategories, BlogPosts, Media, Users],
+  collections: [
+    Pages,
+    CareerPages,
+    BlogCategories,
+    BlogPosts,
+    VacancyDepartments,
+    VacancyLocations,
+    VacancyPages,
+    Media,
+    Users,
+  ],
   cors: [getServerSideURL()].filter(Boolean),
-  globals: [Header, Footer, BlogMainPage],
+  globals: [Header, Footer, BlogMainPage, VacanciesMain],
   plugins: [
     ...plugins,
   ],

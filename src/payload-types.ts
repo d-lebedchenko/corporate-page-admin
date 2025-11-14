@@ -71,6 +71,9 @@ export interface Config {
     'career-pages': CareerPage;
     'blog-categories': BlogCategory;
     'blog-posts': BlogPost;
+    'vacancy-departments': VacancyDepartment;
+    'vacancy-locations': VacancyLocation;
+    'vacancy-pages': VacancyPage;
     media: Media;
     users: User;
     'payload-jobs': PayloadJob;
@@ -84,6 +87,9 @@ export interface Config {
     'career-pages': CareerPagesSelect<false> | CareerPagesSelect<true>;
     'blog-categories': BlogCategoriesSelect<false> | BlogCategoriesSelect<true>;
     'blog-posts': BlogPostsSelect<false> | BlogPostsSelect<true>;
+    'vacancy-departments': VacancyDepartmentsSelect<false> | VacancyDepartmentsSelect<true>;
+    'vacancy-locations': VacancyLocationsSelect<false> | VacancyLocationsSelect<true>;
+    'vacancy-pages': VacancyPagesSelect<false> | VacancyPagesSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
     users: UsersSelect<false> | UsersSelect<true>;
     'payload-jobs': PayloadJobsSelect<false> | PayloadJobsSelect<true>;
@@ -98,11 +104,13 @@ export interface Config {
     header: Header;
     footer: Footer;
     'blog-main-page': BlogMainPage;
+    'vacancies-main': VacanciesMain;
   };
   globalsSelect: {
     header: HeaderSelect<false> | HeaderSelect<true>;
     footer: FooterSelect<false> | FooterSelect<true>;
     'blog-main-page': BlogMainPageSelect<false> | BlogMainPageSelect<true>;
+    'vacancies-main': VacanciesMainSelect<false> | VacanciesMainSelect<true>;
   };
   locale: 'uk' | 'en';
   user: User & {
@@ -1028,6 +1036,76 @@ export interface RelatedPostsBlock {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "vacancy-departments".
+ */
+export interface VacancyDepartment {
+  id: number;
+  /**
+   * Name of the page shown in the admin UI.
+   */
+  pageName: string;
+  slug: string;
+  slugLock?: boolean | null;
+  label: string;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "vacancy-locations".
+ */
+export interface VacancyLocation {
+  id: number;
+  /**
+   * Name of the page shown in the admin UI.
+   */
+  pageName: string;
+  slug: string;
+  slugLock?: boolean | null;
+  label: string;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "vacancy-pages".
+ */
+export interface VacancyPage {
+  id: number;
+  /**
+   * Name of the page shown in the admin UI.
+   */
+  pageName: string;
+  publishedAt?: string | null;
+  slug: string;
+  slugLock?: boolean | null;
+  title: string;
+  department: number | VacancyDepartment;
+  locations?: (number | VacancyLocation)[] | null;
+  employmentType: 'full_time' | 'part_time';
+  applyLink: string;
+  content?: {
+    root: {
+      type: string;
+      children: {
+        type: string;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  meta?: SeoMeta;
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "users".
  */
 export interface User {
@@ -1165,6 +1243,18 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'blog-posts';
         value: number | BlogPost;
+      } | null)
+    | ({
+        relationTo: 'vacancy-departments';
+        value: number | VacancyDepartment;
+      } | null)
+    | ({
+        relationTo: 'vacancy-locations';
+        value: number | VacancyLocation;
+      } | null)
+    | ({
+        relationTo: 'vacancy-pages';
+        value: number | VacancyPage;
       } | null)
     | ({
         relationTo: 'media';
@@ -1840,6 +1930,50 @@ export interface RelatedPostsBlockSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "vacancy-departments_select".
+ */
+export interface VacancyDepartmentsSelect<T extends boolean = true> {
+  pageName?: T;
+  slug?: T;
+  slugLock?: T;
+  label?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "vacancy-locations_select".
+ */
+export interface VacancyLocationsSelect<T extends boolean = true> {
+  pageName?: T;
+  slug?: T;
+  slugLock?: T;
+  label?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "vacancy-pages_select".
+ */
+export interface VacancyPagesSelect<T extends boolean = true> {
+  pageName?: T;
+  publishedAt?: T;
+  slug?: T;
+  slugLock?: T;
+  title?: T;
+  department?: T;
+  locations?: T;
+  employmentType?: T;
+  applyLink?: T;
+  content?: T;
+  meta?: T | SeoMetaSelect<T>;
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "media_select".
  */
 export interface MediaSelect<T extends boolean = true> {
@@ -2189,6 +2323,17 @@ export interface BlogMainPage {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "vacancies-main".
+ */
+export interface VacanciesMain {
+  id: number;
+  hero: CareerMainBlock[];
+  meta?: SeoMeta;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "header_select".
  */
 export interface HeaderSelect<T extends boolean = true> {
@@ -2322,6 +2467,21 @@ export interface BlogMainPageSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "vacancies-main_select".
+ */
+export interface VacanciesMainSelect<T extends boolean = true> {
+  hero?:
+    | T
+    | {
+        'career-main-block'?: T | CareerMainBlockSelect<T>;
+      };
+  meta?: T | SeoMetaSelect<T>;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "TaskSchedulePublish".
  */
 export interface TaskSchedulePublish {
@@ -2340,6 +2500,10 @@ export interface TaskSchedulePublish {
       | ({
           relationTo: 'blog-posts';
           value: number | BlogPost;
+        } | null)
+      | ({
+          relationTo: 'vacancy-pages';
+          value: number | VacancyPage;
         } | null);
     global?: string | null;
     user?: (number | null) | User;
