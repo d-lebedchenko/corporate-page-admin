@@ -24,8 +24,8 @@ export const CareerMainBlock: Block = {
     },
     {
       name: 'subtitle',
-      type: 'text',
-      label: 'Subtitle ',
+      type: 'textarea',
+      label: 'Subtitle',
       required: true,
       localized: true,
     },
