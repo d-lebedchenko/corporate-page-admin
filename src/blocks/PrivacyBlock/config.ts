@@ -47,5 +47,11 @@ export const PrivacyBlock: Block = {
         },
       ],
     },
+    {
+      name: 'footnote',
+      type: 'text',
+      label: 'Footnote(optional)',
+      localized: true,
+    },
   ],
 }

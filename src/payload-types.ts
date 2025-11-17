@@ -947,6 +947,7 @@ export interface PrivacyBlock {
     };
     id?: string | null;
   }[];
+  footnote?: string | null;
   id?: string | null;
   blockName?: string | null;
   blockType: 'privacy-block';
@@ -1598,6 +1599,7 @@ export interface PrivacyBlockSelect<T extends boolean = true> {
         text?: T;
         id?: T;
       };
+  footnote?: T;
   id?: T;
   blockName?: T;
 }
