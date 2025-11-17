@@ -17,6 +17,7 @@ export const VacancyDepartments: CollectionConfig = {
     label: true,
   },
   admin: {
+    defaultColumns: ['pageName', 'slug', 'label', 'updatedAt', 'createdAt'],
     useAsTitle: 'pageName',
   },
   fields: [
