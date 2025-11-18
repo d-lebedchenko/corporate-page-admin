@@ -1102,6 +1102,7 @@ export interface VacancyPage {
           };
           [k: string]: unknown;
         };
+        biggerMarginBottom?: boolean | null;
         id?: string | null;
       }[]
     | null;
@@ -1977,6 +1978,7 @@ export interface VacancyPagesSelect<T extends boolean = true> {
     | T
     | {
         content?: T;
+        biggerMarginBottom?: T;
         id?: T;
       };
   meta?: T | SeoMetaSelect<T>;
