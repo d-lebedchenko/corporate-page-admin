@@ -22,6 +22,7 @@ export const BlogPosts: CollectionConfig = {
     description: true,
     image: true,
     categories: true,
+    publishedAt: true,
   },
   admin: {
     defaultColumns: ['pageName', 'slug', 'updatedAt'],
