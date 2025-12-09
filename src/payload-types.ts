@@ -688,6 +688,7 @@ export interface GrowthStoriesBlock {
     | {
         title?: string | null;
         image: number | Media;
+        imageTablet?: (number | null) | Media;
         name?: string | null;
         position?: string | null;
         highlightedText?: string | null;
@@ -1782,6 +1783,7 @@ export interface GrowthStoriesBlockSelect<T extends boolean = true> {
     | {
         title?: T;
         image?: T;
+        imageTablet?: T;
         name?: T;
         position?: T;
         highlightedText?: T;

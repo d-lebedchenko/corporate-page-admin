@@ -20,6 +20,11 @@ export const GrowthStoriesBlock: Block = {
           required: true,
         },
         {
+          name: 'imageTablet',
+          type: 'upload',
+          relationTo: 'media',
+        },
+        {
           name: 'name',
           type: 'text',
           localized: true,
