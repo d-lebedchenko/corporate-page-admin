@@ -27,6 +27,12 @@ export const AboutFeatureBlock: Block = {
       localized: true,
     },
     {
+      name: 'noListStyle',
+      type: 'checkbox',
+      label: 'remove list style',
+      defaultValue: false,
+    },
+    {
       name: 'points',
       type: 'array',
       fields: [

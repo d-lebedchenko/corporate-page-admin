@@ -412,6 +412,7 @@ export interface CultureBlock {
 export interface ContentImageBlock {
   title: string;
   isTitleBig?: boolean | null;
+  isTitleGreen?: boolean | null;
   subtitle?: string | null;
   text: {
     root: {
@@ -428,6 +429,7 @@ export interface ContentImageBlock {
     };
     [k: string]: unknown;
   };
+  isButtonHide?: boolean | null;
   button: {
     type?: ('reference' | 'custom') | null;
     newTab?: boolean | null;
@@ -868,6 +870,7 @@ export interface AboutFeatureBlock {
   animation: 'cross' | 'square' | 'petal' | 'capsules' | 'circles';
   title?: string | null;
   description?: string | null;
+  noListStyle?: boolean | null;
   points?:
     | {
         text: string;
@@ -1435,8 +1438,10 @@ export interface CultureBlockSelect<T extends boolean = true> {
 export interface ContentImageBlockSelect<T extends boolean = true> {
   title?: T;
   isTitleBig?: T;
+  isTitleGreen?: T;
   subtitle?: T;
   text?: T;
+  isButtonHide?: T;
   button?:
     | T
     | {
@@ -1514,6 +1519,7 @@ export interface AboutFeatureBlockSelect<T extends boolean = true> {
   animation?: T;
   title?: T;
   description?: T;
+  noListStyle?: T;
   points?:
     | T
     | {

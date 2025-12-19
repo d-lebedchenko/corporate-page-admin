@@ -19,6 +19,12 @@ export const ContentImageBlock: Block = {
       defaultValue: false,
     },
     {
+      name: 'isTitleGreen',
+      type: 'checkbox',
+      label: 'Make title green',
+      defaultValue: false,
+    },
+    {
       name: 'subtitle',
       type: 'text',
       label: 'subtitle',
@@ -29,6 +35,13 @@ export const ContentImageBlock: Block = {
       label: 'Text',
       localized: true,
       required: true,
+    },
+    
+    {
+      name: 'isButtonHide',
+      type: 'checkbox',
+      label: 'Hide button',
+      defaultValue: false,
     },
     link({
       appearances: false,
