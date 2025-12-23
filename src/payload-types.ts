@@ -182,6 +182,7 @@ export interface MainBlock {
   title: string;
   subtitle?: string | null;
   image?: (number | null) | Media;
+  imageTablet?: (number | null) | Media;
   text?: string | null;
   runningText?: string | null;
   button: {
@@ -1359,6 +1360,7 @@ export interface MainBlockSelect<T extends boolean = true> {
   title?: T;
   subtitle?: T;
   image?: T;
+  imageTablet?: T;
   text?: T;
   runningText?: T;
   button?:

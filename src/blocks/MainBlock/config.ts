@@ -29,6 +29,12 @@ export const MainBlock: Block = {
       label: 'Image',
     },
     {
+      name: 'imageTablet',
+      type: 'upload',
+      relationTo: 'media',
+      label: 'ImageTablet',
+    },
+    {
       name: 'text',
       type: 'textarea',
       label: 'Text',
