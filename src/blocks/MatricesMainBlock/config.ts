@@ -21,5 +21,11 @@ export const MatricesMainBlock: Block = {
       relationTo: 'media',
       label: 'Image',
     },
+    {
+      name: 'imageDesktop',
+      type: 'upload',
+      relationTo: 'media',
+      label: 'Image Desktop',
+    },
   ],
 }

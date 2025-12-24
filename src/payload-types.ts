@@ -576,6 +576,7 @@ export interface BreadcrumbsBlock {
 export interface MatricesMainBlock {
   title: string;
   image?: (number | null) | Media;
+  imageDesktop?: (number | null) | Media;
   id?: string | null;
   blockName?: string | null;
   blockType: 'matrices-main-block';
@@ -1695,6 +1696,7 @@ export interface MatricesGridBlockSelect<T extends boolean = true> {
 export interface MatricesMainBlockSelect<T extends boolean = true> {
   title?: T;
   image?: T;
+  imageDesktop?: T;
   id?: T;
   blockName?: T;
 }
