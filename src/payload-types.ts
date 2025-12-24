@@ -2357,7 +2357,7 @@ export interface BlogMainPage {
  */
 export interface VacanciesMain {
   id: number;
-  hero: CareerMainBlock[];
+  hero: (CareerMainBlock | MatricesMainBlock | BreadcrumbsBlock)[];
   meta?: SeoMeta;
   updatedAt?: string | null;
   createdAt?: string | null;
@@ -2504,6 +2504,8 @@ export interface VacanciesMainSelect<T extends boolean = true> {
     | T
     | {
         'career-main-block'?: T | CareerMainBlockSelect<T>;
+        'matrices-main-block'?: T | MatricesMainBlockSelect<T>;
+        breadcrumbs?: T | BreadcrumbsBlockSelect<T>;
       };
   meta?: T | SeoMetaSelect<T>;
   updatedAt?: T;

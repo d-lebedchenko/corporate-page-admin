@@ -1,6 +1,8 @@
 import type { GlobalConfig } from 'payload'
 import { anyone } from '@/access/anyone'
 import { CareerMainBlock } from '@/blocks/CareerMain/config'
+import { BreadcrumbsBlock } from '@/blocks/Breadcrumbs/config'
+import { MatricesMainBlock } from '@/blocks/MatricesMainBlock/config'
 import { seoMetaTab } from '@/fields/seoMetaTab'
 
 export const VacanciesMain: GlobalConfig = {
@@ -20,9 +22,11 @@ export const VacanciesMain: GlobalConfig = {
               type: 'blocks',
               blocks: [
                 CareerMainBlock,
+                MatricesMainBlock,
+                BreadcrumbsBlock,
               ],
               required: true,
-              maxRows: 1,
+              maxRows: 2,
             },
           ],
         },
