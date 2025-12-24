@@ -20,6 +20,12 @@ export const AboutTracksBlock: Block = {
           required: true,
         },
         {
+          name: 'keyTasksTitle',
+          type: 'text',
+          localized: true,
+          label: 'keyTasksTitle (Optional) replaces default title keyTasks',
+        },
+        {
           name: 'keyTasks',
           type: 'array',
           fields: [
@@ -30,6 +36,13 @@ export const AboutTracksBlock: Block = {
               required: true,
             },
           ],
+        },
+        
+        {
+          name: 'techStacksTitle',
+          type: 'text',
+          localized: true,
+          label: 'techStacksTitle (Optional) replaces default title for techStacks',
         },
         {
           name: 'techStacks',

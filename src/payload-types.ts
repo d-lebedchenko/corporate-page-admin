@@ -906,12 +906,14 @@ export interface AboutTracksBlock {
   tracks?:
     | {
         title: string;
+        keyTasksTitle?: string | null;
         keyTasks?:
           | {
               text: string;
               id?: string | null;
             }[]
           | null;
+        techStacksTitle?: string | null;
         techStacks?:
           | {
               title: string;
@@ -1555,12 +1557,14 @@ export interface AboutTracksBlockSelect<T extends boolean = true> {
     | T
     | {
         title?: T;
+        keyTasksTitle?: T;
         keyTasks?:
           | T
           | {
               text?: T;
               id?: T;
             };
+        techStacksTitle?: T;
         techStacks?:
           | T
           | {
