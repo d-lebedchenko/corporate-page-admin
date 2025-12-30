@@ -497,6 +497,7 @@ export interface MatricesGridBlock {
               list?:
                 | {
                     title: string;
+                    gap?: boolean | null;
                     textL: {
                       root: {
                         type: string;
@@ -1682,6 +1683,7 @@ export interface MatricesGridBlockSelect<T extends boolean = true> {
                 | T
                 | {
                     title?: T;
+                    gap?: T;
                     textL?: T;
                     textR?: T;
                     id?: T;

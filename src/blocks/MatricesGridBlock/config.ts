@@ -13,7 +13,7 @@ export const MatricesGridBlock: Block = {
       name: 'categories',
       type: 'array',
       label: 'Категорії Матриці',
-      dbName: 'mcats', 
+      dbName: 'mcats',
       minRows: 1,
       fields: [
         {
@@ -35,7 +35,7 @@ export const MatricesGridBlock: Block = {
           name: 'subcategories',
           type: 'array',
           label: 'Підкатегорії',
-          dbName: 'msub', 
+          dbName: 'msub',
           minRows: 1,
           fields: [
             {
@@ -49,7 +49,7 @@ export const MatricesGridBlock: Block = {
               name: 'list',
               type: 'array',
               label: 'Елементи Списку',
-              dbName: 'mlist', 
+              dbName: 'mlist',
               minRows: 1,
               fields: [
                 {
@@ -58,6 +58,12 @@ export const MatricesGridBlock: Block = {
                   label: 'Заголовок Елемента',
                   required: true,
                   localized: true,
+                },
+                {
+                  name: 'gap',
+                  type: 'checkbox',
+                  label: 'Add gap on mobile between content',
+                  defaultValue: false,
                 },
                 {
                   name: 'textL',
