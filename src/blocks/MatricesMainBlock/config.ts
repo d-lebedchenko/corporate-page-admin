@@ -4,8 +4,8 @@ export const MatricesMainBlock: Block = {
   slug: 'matrices-main-block',
   interfaceName: 'MatricesMainBlock',
   labels: {
-    plural: 'MatricesMainBlocks',
-    singular: 'MatricesMainBlock',
+    plural: 'HeroBlocks',
+    singular: 'HeroBlock',
   },
   fields: [
     {
@@ -13,6 +13,12 @@ export const MatricesMainBlock: Block = {
       type: 'text',
       label: 'Title',
       required: true,
+      localized: true,
+    },
+    {
+      name: 'titleGreen',
+      type: 'text',
+      label: '(Optional) additional green title',
       localized: true,
     },
     {
