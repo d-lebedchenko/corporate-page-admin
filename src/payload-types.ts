@@ -2352,6 +2352,7 @@ export interface BlogMainPage {
   subtitle?: string | null;
   image?: (number | null) | Media;
   meta?: SeoMeta;
+  _status?: ('draft' | 'published') | null;
   updatedAt?: string | null;
   createdAt?: string | null;
 }
@@ -2363,6 +2364,7 @@ export interface VacanciesMain {
   id: number;
   hero: (CareerMainBlock | MatricesMainBlock | BreadcrumbsBlock)[];
   meta?: SeoMeta;
+  _status?: ('draft' | 'published') | null;
   updatedAt?: string | null;
   createdAt?: string | null;
 }
@@ -2495,6 +2497,7 @@ export interface BlogMainPageSelect<T extends boolean = true> {
   subtitle?: T;
   image?: T;
   meta?: T | SeoMetaSelect<T>;
+  _status?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;
@@ -2512,6 +2515,7 @@ export interface VacanciesMainSelect<T extends boolean = true> {
         breadcrumbs?: T | BreadcrumbsBlockSelect<T>;
       };
   meta?: T | SeoMetaSelect<T>;
+  _status?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;
