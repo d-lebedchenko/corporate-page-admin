@@ -18,7 +18,7 @@ export const MainBlock: Block = {
     },
     {
       name: 'subtitle',
-      type: 'text',
+      type: 'textarea',
       label: 'Subtitle',
       localized: true,
     },

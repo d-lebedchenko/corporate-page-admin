@@ -26,8 +26,6 @@ export const Media: CollectionConfig = {
   ],
 
   upload: {
-    adapter: 's3',
-    disableLocalStorage: true,
     adminThumbnail: 'thumbnail',
     focalPoint: true,
     imageSizes: [
