@@ -5,9 +5,12 @@ node_modules
 .env
 .next
 .vercel
+.idea
 
 # Payload default media upload directory
 public/media/
+# Local dev uploads (Payload root media dir)
+/media/
 
 public/robots.txt
 public/sitemap*.xml
