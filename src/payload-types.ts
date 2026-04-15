@@ -488,6 +488,10 @@ export interface MatricesGridBlock {
     | {
         title: string;
         /**
+         * Категорія не відображатиметься на сайті, але залишається в базі даних
+         */
+        hidden?: boolean | null;
+        /**
          * Example: /career/matrices?matricesCat=${queryValue}
          */
         queryValue: string;
@@ -1675,6 +1679,7 @@ export interface MatricesGridBlockSelect<T extends boolean = true> {
     | T
     | {
         title?: T;
+        hidden?: T;
         queryValue?: T;
         subcategories?:
           | T

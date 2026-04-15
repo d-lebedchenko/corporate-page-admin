@@ -24,6 +24,15 @@ export const MatricesGridBlock: Block = {
           localized: true,
         },
         {
+          name: 'hidden',
+          type: 'checkbox',
+          label: 'Приховати категорію',
+          defaultValue: false,
+          admin: {
+            description: 'Категорія не відображатиметься на сайті, але залишається в базі даних',
+          },
+        },
+        {
           name: 'queryValue',
           type: 'text',
           required: true,
