@@ -15,6 +15,12 @@ export const FrameworkNavBlock: Block = {
       type: 'array',
       fields: [
         link({ appearances: false }),
+        {
+          name: 'hidden',
+          type: 'checkbox',
+          label: 'Приховати',
+          defaultValue: false,
+        },
       ],
     },
   ],
